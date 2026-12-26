@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@antonydevtech/dev-logger':
+        specifier: 0.1.2
+        version: 0.1.2
+      '@antonydevtech/jquery-spa-core':
         specifier: 0.1.1
         version: 0.1.1
-      '@antonydevtech/jquery-spa-core':
-        specifier: 0.1.0
-        version: 0.1.0
       '@antonydevtech/spa-loading-effect':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       jquery:
         specifier: ^4.0.0
         version: 4.1.0
@@ -46,15 +46,19 @@ packages:
     resolution: {integrity: sha512-pISgVOqaSjiI6r//UzUmGmDI7TWHOrflLRVMKJ9anWBU9viBPDXaq782pylgAgqPDXLRXbU9sFAJd/fkC2Vfrg==}
     engines: {node: '>=24.0.0'}
 
-  '@antonydevtech/jquery-spa-core@0.1.0':
-    resolution: {integrity: sha512-ZVXJoF+FmNkMLfPBgkB/UsJg+ylErNEcnZztTaXMv4tofox1yMHLVU7z3X3506Miqgv6eigQc+mRQ5x8OP2XVg==}
+  '@antonydevtech/dev-logger@0.1.2':
+    resolution: {integrity: sha512-3is6F08am56KeOQp3Y3IQTC+QVRz50HdQnlOGtdZ+hFSxYHs9A50HZ1WWn0CwL445mwzudWaGFa+6YxfAuiRag==}
+    engines: {node: '>=24.0.0'}
+
+  '@antonydevtech/jquery-spa-core@0.1.1':
+    resolution: {integrity: sha512-Of+pKFNJDkm3mhUzocME8uhBuWp1xGw6Tn808tg6K0n6eeKRc6cyrsQ15h9AZ8vaoltRL4oCnqq/vLbfjf4izw==}
 
   '@antonydevtech/spa-build@0.1.0':
     resolution: {integrity: sha512-1+Ts0vDASyffWdrn11QMNIq2gZxWn1cq77pdeORjXuKIclGyCaM7KXEtROXpOsKJxpkkPaBZTn6ZLxuTzMuwEA==}
     engines: {node: '>=24.0.0'}
 
-  '@antonydevtech/spa-loading-effect@0.1.0':
-    resolution: {integrity: sha512-Aa4snsFICyyUTtWtN+ugqebFTV8XcR5luxOdAmxzqvx+zq/WFwJe5kBFR7EXTynZWXgUM9fL5WwBJLJnxfwp1g==}
+  '@antonydevtech/spa-loading-effect@0.1.1':
+    resolution: {integrity: sha512-M2TRwYq/+BQj4A4DGKORTVAqWZyBQijHOukS4igwOpXTrT6o4pKbIp8r/HWN5W6S/L5FAtEyYj/aYsBWD7isZg==}
     engines: {node: '>=24.0.0'}
 
   '@antonydevtech/spa-server@0.1.0':
@@ -1959,9 +1963,11 @@ snapshots:
 
   '@antonydevtech/dev-logger@0.1.1': {}
 
-  '@antonydevtech/jquery-spa-core@0.1.0':
+  '@antonydevtech/dev-logger@0.1.2': {}
+
+  '@antonydevtech/jquery-spa-core@0.1.1':
     dependencies:
-      '@antonydevtech/dev-logger': 0.1.1
+      '@antonydevtech/dev-logger': 0.1.2
 
   '@antonydevtech/spa-build@0.1.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
@@ -1986,9 +1992,9 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@antonydevtech/spa-loading-effect@0.1.0':
+  '@antonydevtech/spa-loading-effect@0.1.1':
     dependencies:
-      '@antonydevtech/dev-logger': 0.1.1
+      '@antonydevtech/dev-logger': 0.1.2
 
   '@antonydevtech/spa-server@0.1.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:

@@ -10,18 +10,7 @@
             "DOM",
             "DOM.Iterable"
         ],
-        "moduleResolution": "bundler",
-        "paths": {
-            "@antonydevtech/jquery-spa-core": [
-                "./types/jquery-spa-core.d.ts"
-            ],
-            "@antonydevtech/spa-loading-effect": [
-                "./types/spa-loading-effect.d.ts"
-            ],
-            "@antonydevtech/dev-logger": [
-                "./types/dev-logger.d.ts"
-            ]
-        }
+        "moduleResolution": "bundler"
     },
     "include": [
         "types",

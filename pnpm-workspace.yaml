@@ -3,6 +3,8 @@ allowBuilds:
   sharp: false
 
 minimumReleaseAgeExclude:
-  - '@antonydevtech/spa-loading-effect@0.1.0'
+  - '@antonydevtech/dev-logger@0.1.2'
+  - '@antonydevtech/jquery-spa-core@0.1.1'
+  - '@antonydevtech/spa-loading-effect@0.1.1'
   - '@antonydevtech/spa-server@0.1.0'
   - '@antonydevtech/spa-build@0.1.0'

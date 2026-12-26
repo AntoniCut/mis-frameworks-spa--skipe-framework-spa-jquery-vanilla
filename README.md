@@ -1,8 +1,8 @@
 # Spike: framework SPA jQuery con paquetes publicados en npm
 
 Proyecto consumidor mínimo que usa los paquetes publicados del framework
-(`@antonydevtech/jquery-spa-core@0.1.0`, `spa-loading-effect@0.1.0`,
-`dev-logger@0.1.1`, `spa-server@0.1.0` y `spa-build@0.1.0`) sin incluir
+(`@antonydevtech/jquery-spa-core@0.1.1`, `spa-loading-effect@0.1.1`,
+`dev-logger@0.1.2`, `spa-server@0.1.0` y `spa-build@0.1.0`) sin incluir
 `packages/` del monorepo.
 
 ## Arranque
@@ -57,12 +57,15 @@ En `dist/` el `dev-logger` se reemplaza por la versión no-op
 ## Tipos en el editor
 
 `jsconfig.json` usa `checkJs` + `strict` e incluye `types/`, `src/engines` y
-`src/routes` (excluye `node_modules`, `app` y `dist`). Como los paquetes
-publican la carpeta `types/` pero su `package.json` no tiene campo `"types"`,
-`compilerOptions.paths` mapea cada `@antonydevtech/*` a declaraciones locales:
+`src/routes` (excluye `node_modules`, `app` y `dist`). Los tipos de
+`@antonydevtech/jquery-spa-core`, `@antonydevtech/spa-loading-effect` y
+`@antonydevtech/dev-logger` se resuelven directo desde `node_modules` con
+`moduleResolution: "bundler"` gracias al campo `"types"` y a la condición
+`"types"` de cada `"exports"`; no hay `compilerOptions.paths` ni declaraciones
+copiadas.
 
-- `types/jquery-spa-core.d.ts`, `types/spa-loading-effect.d.ts`, `types/dev-logger.d.ts`
-- `types/globals.d.ts`: `$`, `jQuery`, `spaWithMethodLoadFromJQuery` y sus opciones.
+- `types/globals.d.ts`: `$`, `jQuery`, `spaWithMethodLoadFromJQuery` y sus opciones
+  (globales que expone el plugin y que no forman parte de los exports tipados del paquete).
 
 ## Dependencias
 
@@ -72,7 +75,9 @@ publican la carpeta `types/` pero su `package.json` no tiene campo `"types"`,
 - `devDependencies`: `@antonydevtech/spa-build@0.1.0`, `@antonydevtech/spa-server@0.1.0`,
   `gulp`, `dotenv` y `concurrently`.
 - `pnpm-workspace.yaml`: `allowBuilds` en `false` para `@parcel/watcher` y `sharp`
-  (sus build scripts no hacen falta para este spike).
+  (sus build scripts no hacen falta para este spike) y `minimumReleaseAgeExclude`
+  con las versiones de `@antonydevtech/*` recién publicadas para que pnpm las
+  acepte durante la ventana de antigüedad mínima.
 
 ## Rutas de prueba
 

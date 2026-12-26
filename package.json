@@ -19,9 +19,9 @@
         "stop:preview": "node node_modules/@antonydevtech/spa-server/src/stop-preview-server.js"
     },
     "dependencies": {
-        "@antonydevtech/dev-logger": "0.1.1",
-        "@antonydevtech/jquery-spa-core": "0.1.0",
-        "@antonydevtech/spa-loading-effect": "0.1.0",
+        "@antonydevtech/dev-logger": "0.1.2",
+        "@antonydevtech/jquery-spa-core": "0.1.1",
+        "@antonydevtech/spa-loading-effect": "0.1.1",
         "jquery": "^4.0.0",
         "jquery-ui": "^1.14.2"
     },
