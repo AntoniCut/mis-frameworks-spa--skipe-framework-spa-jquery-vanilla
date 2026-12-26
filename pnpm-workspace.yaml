@@ -1,0 +1,8 @@
+allowBuilds:
+  '@parcel/watcher': false
+  sharp: false
+
+minimumReleaseAgeExclude:
+  - '@antonydevtech/spa-loading-effect@0.1.0'
+  - '@antonydevtech/spa-server@0.1.0'
+  - '@antonydevtech/spa-build@0.1.0'

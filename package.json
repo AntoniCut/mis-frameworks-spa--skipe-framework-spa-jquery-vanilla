@@ -1,0 +1,35 @@
+{
+    "name": "skipe-framework-spa-jquery-vanilla",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Spike minimo del framework SPA con los paquetes publicados en npm",
+    "engines": {
+        "node": ">=24.0.0"
+    },
+    "scripts": {
+        "dev": "pnpm run refresh && concurrently -k -n watch,serve -c yellow,cyan \"pnpm run dev:watch\" \"pnpm run serve:dev\"",
+        "dev:watch": "SITE_BASE=/skipe-framework-spa-jquery-vanilla gulp watchSrc",
+        "reset": "SITE_BASE=/skipe-framework-spa-jquery-vanilla gulp resetDev",
+        "refresh": "SITE_BASE=/skipe-framework-spa-jquery-vanilla gulp refresh",
+        "serve:dev": "SITE_BASE=/skipe-framework-spa-jquery-vanilla node node_modules/@antonydevtech/spa-server/src/dev-server.js",
+        "stop": "node node_modules/@antonydevtech/spa-server/src/stop-dev-server.js",
+        "build": "SITE_BASE=/skipe-framework-spa-jquery-vanilla gulp build",
+        "preview": "SITE_BASE=/skipe-framework-spa-jquery-vanilla node node_modules/@antonydevtech/spa-server/src/preview-server.js --open",
+        "stop:preview": "node node_modules/@antonydevtech/spa-server/src/stop-preview-server.js"
+    },
+    "dependencies": {
+        "@antonydevtech/dev-logger": "0.1.1",
+        "@antonydevtech/jquery-spa-core": "0.1.0",
+        "@antonydevtech/spa-loading-effect": "0.1.0",
+        "jquery": "^4.0.0",
+        "jquery-ui": "^1.14.2"
+    },
+    "devDependencies": {
+        "@antonydevtech/spa-build": "0.1.0",
+        "@antonydevtech/spa-server": "0.1.0",
+        "concurrently": "^9.2.1",
+        "dotenv": "^16.4.7",
+        "gulp": "^5.0.1"
+    }
+}

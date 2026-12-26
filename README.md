@@ -1,0 +1,96 @@
+# Spike: framework SPA jQuery con paquetes publicados en npm
+
+Proyecto consumidor mínimo que usa los paquetes publicados del framework
+(`@antonydevtech/jquery-spa-core@0.1.0`, `spa-loading-effect@0.1.0`,
+`dev-logger@0.1.1`, `spa-server@0.1.0` y `spa-build@0.1.0`) sin incluir
+`packages/` del monorepo.
+
+## Arranque
+
+Requiere Node >= 24 y pnpm.
+
+```bash
+pnpm install
+pnpm dev          # refresh + watch de src/ + dev-server
+pnpm stop         # detiene el dev-server
+pnpm build        # build de producción en dist/
+pnpm preview      # sirve dist/
+pnpm stop:preview # detiene el preview
+```
+
+- Dev: `http://localhost:9876/skipe-framework-spa-jquery-vanilla/`
+- Preview: `http://localhost:8765/skipe-framework-spa-jquery-vanilla/`
+
+`SITE_BASE=/skipe-framework-spa-jquery-vanilla` va en línea en los scripts.
+Si el puerto 9876 está ocupado, el dev-server prueba los 19 siguientes y lo
+avisa en consola. `pnpm dev` abre el navegador solo (BrowserSync).
+
+## Cómo funciona
+
+- **`src/` es lo único que se edita a mano.** `app/` (dev) y `dist/`
+  (producción) los genera `spa-build` y están ignorados por git.
+- **`spa.config.js`** es la config de `spa-build` adaptada a un consumidor sin
+  `packages/`: `siteBase.packageFile` y `framework.*` apuntan a
+  `node_modules/@antonydevtech/.../src`, `engine: 'jquery'` y el vendor
+  (`jquery`, `jquery-ui`) sale de `node_modules`.
+- **`gulpfile.js`** registra las tareas de `@antonydevtech/spa-build`
+  (`refresh`, `resetDev`, `build`, `watchSrc`).
+
+| Origen (`src/`) | Destino (`app/`) | Papel |
+| --- | --- | --- |
+| `engines/jquery/main.js` | `engines/jquery/` | Entry: `effectLoadingPage()` + `start({ isJQueryModule: true, initSpa })`. |
+| `routes/route-manifest.js` y `routes/route-*.js` | `routes/` | Manifiesto ligero (`id`, `path`, `file`) y módulos de ruta (el primer export es el objeto de ruta con `components`). |
+| `pages/*.html` | `pages/` | Vistas que el plugin inyecta en `#layoutMain`. |
+| `components/menu.html` | `components/` | Menú común (`Inicio` / `About`), inyectado en `#layoutMenu` por cada ruta. |
+| `scss/globals.scss` | `css/globals.css` | Estilos: loader (`.fade-out`), layout (`.fade-in`), menú y páginas. |
+
+`index.html` (raíz) tiene `<base href="%SITE_BASE%/">`, `#loader`, `#layout`
+con `#layoutMenu` y `#layoutMain`, el import map a `./app/framework/...` y el
+entry module dentro de `<!-- @engine:jquery:start/end -->`. El dev-server
+filtra el motor y resuelve `%SITE_BASE%` al vuelo; `pnpm build` genera
+`dist/index.html` ya filtrado, con la base resuelta y minificado, más
+`dist/.htaccess`.
+
+En `dist/` el `dev-logger` se reemplaza por la versión no-op
+(`publishDevLoggerNoop`).
+
+## Tipos en el editor
+
+`jsconfig.json` usa `checkJs` + `strict` e incluye `types/`, `src/engines` y
+`src/routes` (excluye `node_modules`, `app` y `dist`). Como los paquetes
+publican la carpeta `types/` pero su `package.json` no tiene campo `"types"`,
+`compilerOptions.paths` mapea cada `@antonydevtech/*` a declaraciones locales:
+
+- `types/jquery-spa-core.d.ts`, `types/spa-loading-effect.d.ts`, `types/dev-logger.d.ts`
+- `types/globals.d.ts`: `$`, `jQuery`, `spaWithMethodLoadFromJQuery` y sus opciones.
+
+## Dependencias
+
+- `dependencies`: `@antonydevtech/jquery-spa-core`, `@antonydevtech/spa-loading-effect`,
+  `@antonydevtech/dev-logger`, `jquery` (`^4.0.0`) y `jquery-ui` (`^1.14.2`), que es
+  lo que `spa-build` copia al árbol `app/framework`.
+- `devDependencies`: `@antonydevtech/spa-build@0.1.0`, `@antonydevtech/spa-server@0.1.0`,
+  `gulp`, `dotenv` y `concurrently`.
+- `pnpm-workspace.yaml`: `allowBuilds` en `false` para `@parcel/watcher` y `sharp`
+  (sus build scripts no hacen falta para este spike).
+
+## Rutas de prueba
+
+- `/skipe-framework-spa-jquery-vanilla/` → Home; el link "Ir a About" o el menú
+  navegan sin recargar y actualizan la URL.
+- `/skipe-framework-spa-jquery-vanilla/about` → About; se puede recargar directo.
+- Cualquier ruta desconocida → 404 con el menú.
+
+## Hallazgo: `SITE_BASE` vacío rompe el `pushState`
+
+Con `SITE_BASE=` vacío (raíz del dominio), `jquery-spa-core@0.1.0` arma el pathname
+como `//about` (`absoluteBase` `/` + `trimmed` `/about`), `new URL('//about', origin)` lo
+interpreta como host `about` y el pathname queda `/`. Resultado: la vista cambia pero
+la URL no. Con un `SITE_BASE` de subcarpeta, como el que usa este spike, anda bien.
+
+## Qué queda afuera
+
+- Motor vanilla: el spike es solo jQuery (`spa.config.js` → `engine: 'jquery'`).
+- API (`api/src/app.js`) y backend.
+- `src/assets`, `src/fonts`, `src/pages-components`, `src/markdown-shiki`, Shiki con
+  contenido, `convertImages`: los toma `spa-build` si existen; acá no hacen falta.

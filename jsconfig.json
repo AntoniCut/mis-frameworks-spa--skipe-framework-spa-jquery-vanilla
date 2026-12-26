@@ -1,0 +1,36 @@
+{
+    "compilerOptions": {
+        "checkJs": true,
+        "noImplicitAny": true,
+        "strict": true,
+        "module": "ESNext",
+        "target": "ES2022",
+        "lib": [
+            "ES2022",
+            "DOM",
+            "DOM.Iterable"
+        ],
+        "moduleResolution": "bundler",
+        "paths": {
+            "@antonydevtech/jquery-spa-core": [
+                "./types/jquery-spa-core.d.ts"
+            ],
+            "@antonydevtech/spa-loading-effect": [
+                "./types/spa-loading-effect.d.ts"
+            ],
+            "@antonydevtech/dev-logger": [
+                "./types/dev-logger.d.ts"
+            ]
+        }
+    },
+    "include": [
+        "types",
+        "src/engines",
+        "src/routes"
+    ],
+    "exclude": [
+        "node_modules",
+        "app",
+        "dist"
+    ]
+}
