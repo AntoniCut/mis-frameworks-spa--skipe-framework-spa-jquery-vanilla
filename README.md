@@ -47,6 +47,7 @@ avisa en consola. `pnpm dev` abre el navegador solo (BrowserSync).
 | `routes/paths.js` | `routes/` | Rutas relativas a la base pública y `buildLayoutComponents(pageUrl)`, que arma el mapa de regiones del layout para cada ruta. |
 | `pages/*.html` | `pages/` | Vistas que el plugin inyecta en `#layoutMain`, con contenedores `data-component-page`. |
 | `pages-components/*.html` | `pages-components/` | Fragmentos que se inyectan dentro de las vistas por `pagesComponents`. |
+| `scripts/<vista>/*.js` | `js/` | Scripts de página: uno clásico y otro module por vista, declarados en el `scripts` de cada ruta y cargados por el plugin después de montar la vista. |
 | `components/menu.html` | `components/` | Menú común (`Inicio` / `Layout` / `Componentes` / `About`), inyectado en `#layoutMenu` por cada ruta. |
 | `components/layout/layout-*.html` | `components/layout/` | Header, footer y asides (`layout-aside-left.html`, `layout-aside-right.html`), inyectados en sus regiones por cada ruta. |
 | `scss/globals.scss` | `css/globals.css` | Entrada SCSS: `@forward` de los parciales de `base/`, `components/` y `pages/` (tokens, mixins, loader, layout, asides, páginas). |
@@ -77,6 +78,21 @@ filtra el motor y resuelve `%SITE_BASE%` al vuelo; `pnpm build` genera
 
 En `dist/` el `dev-logger` se reemplaza por la versión no-op
 (`publishDevLoggerNoop`).
+
+## Scripts de página
+
+Cada ruta declara dos scripts en `scripts`:
+
+- `type: 'classic'`: el plugin lo carga con `jQuery.getScript()`; corre con el
+  `$` global y va envuelto en una IIFE para no dejar bindings sueltos.
+- `type: 'module'`: el plugin lo carga con `import()` y ejecuta el export que
+  nombra `exportFunctionName`.
+
+La URL de `paths.scripts` es absoluta (`${base}/app/js`) porque `import()`
+resolvería una ruta relativa contra el archivo del plugin y no contra
+`<base>`; el `base` sale de `document.baseURI` y queda vacío en Node, donde
+corre el smoke test. Cada script de página agrega un `.script-badge` a la vista
+y lanza una animación jQuery, así se ve de un vistazo que los dos corrieron.
 
 ## Smoke test
 

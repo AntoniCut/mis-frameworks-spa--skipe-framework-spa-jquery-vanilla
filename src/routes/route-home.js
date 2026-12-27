@@ -44,4 +44,14 @@ export const routeHome = {
         /** - `tarjetas con lo que trae el starter` */
         { url: `${paths.pagesComponents}/home-features.html`, target: '[data-component-page="homeFeatures"]' },
     ],
+
+    /** - `scripts que el plugin carga despues de montar la vista` */
+    scripts: [
+
+        /** - `script clasico de la vista, corre con jQuery global` */
+        { src: `${paths.scripts}/home/home.classic.js`, type: 'classic' },
+
+        /** - `script module de la vista, el plugin ejecuta su export al importarlo` */
+        { src: `${paths.scripts}/home/home.module.js`, type: 'module', exportFunctionName: 'initHomeModule' },
+    ],
 };

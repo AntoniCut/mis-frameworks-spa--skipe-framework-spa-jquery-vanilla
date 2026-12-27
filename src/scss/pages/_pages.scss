@@ -125,6 +125,27 @@
     line-height: 1.5;
 }
 
+/*  aviso que agrega cada script de pagina al ejecutarse  */
+.script-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    margin: 0;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.script-badge--classic {
+    background-color: $color-primary-soft;
+    color: $color-primary;
+}
+
+.script-badge--module {
+    background-color: rgba($color-accent, 0.16);
+    color: darken($color-accent, 18%);
+}
+
 /*  bloque de ejemplo de codigo  */
 .code-sample {
     margin: 0;

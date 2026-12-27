@@ -4,11 +4,17 @@
     *  ------------------------------------------------  *
 */
 
+//  -----  base publica sin barra final: en Node (smoke test) no hay document  -----
+/** - `base publica del sitio, vacia fuera del navegador` */
+const base = typeof document === 'undefined'
+    ? ''
+    : new URL(document.baseURI).pathname.replace(/\/$/, '');
+
 /**
  * -------------------------
  * -----  `paths {}`  -----
  * -------------------------
- * - Rutas relativas a la base publica de los componentes y las vistas de la SPA.
+ * - Rutas a los componentes y las vistas de la SPA.
  */
 export const paths = {
 
@@ -35,6 +41,9 @@ export const paths = {
 
     /** - `carpeta de componentes que se inyectan dentro de las vistas` */
     pagesComponents: 'app/pages-components',
+
+    /** - `carpeta de scripts de pagina: absoluta porque el plugin los importa con import()` */
+    scripts: `${base}/app/js`,
 };
 
 /**

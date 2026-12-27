@@ -44,4 +44,14 @@ export const routeLayout = {
         /** - `como funcionan los asides` */
         { url: `${paths.pagesComponents}/layout-asides.html`, target: '[data-component-page="layoutAsides"]' },
     ],
+
+    /** - `scripts que el plugin carga despues de montar la vista` */
+    scripts: [
+
+        /** - `script clasico de la vista, corre con jQuery global` */
+        { src: `${paths.scripts}/layout/layout.classic.js`, type: 'classic' },
+
+        /** - `script module de la vista, el plugin ejecuta su export al importarlo` */
+        { src: `${paths.scripts}/layout/layout.module.js`, type: 'module', exportFunctionName: 'initLayoutModule' },
+    ],
 };

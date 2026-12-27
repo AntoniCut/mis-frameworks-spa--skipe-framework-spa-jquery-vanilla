@@ -41,4 +41,14 @@ export const routeAbout = {
         /** - `paquetes publicados que consume el starter` */
         { url: `${paths.pagesComponents}/about-stack.html`, target: '[data-component-page="aboutStack"]' },
     ],
+
+    /** - `scripts que el plugin carga despues de montar la vista` */
+    scripts: [
+
+        /** - `script clasico de la vista, corre con jQuery global` */
+        { src: `${paths.scripts}/about/about.classic.js`, type: 'classic' },
+
+        /** - `script module de la vista, el plugin ejecuta su export al importarlo` */
+        { src: `${paths.scripts}/about/about.module.js`, type: 'module', exportFunctionName: 'initAboutModule' },
+    ],
 };

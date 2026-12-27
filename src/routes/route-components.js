@@ -41,4 +41,14 @@ export const routeComponents = {
         /** - `inyeccion de components y pages-components` */
         { url: `${paths.pagesComponents}/components-injection.html`, target: '[data-component-page="componentsInjection"]' },
     ],
+
+    /** - `scripts que el plugin carga despues de montar la vista` */
+    scripts: [
+
+        /** - `script clasico de la vista, corre con jQuery global` */
+        { src: `${paths.scripts}/components/components.classic.js`, type: 'classic' },
+
+        /** - `script module de la vista, el plugin ejecuta su export al importarlo` */
+        { src: `${paths.scripts}/components/components.module.js`, type: 'module', exportFunctionName: 'initComponentsModule' },
+    ],
 };

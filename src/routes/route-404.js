@@ -34,4 +34,14 @@ export const routeNotFound = {
 
     /** - `regiones del layout con la vista de esta ruta en #layoutMain` */
     components: buildLayoutComponents(`${paths.pages}/404.html`),
+
+    /** - `scripts que el plugin carga despues de montar la vista` */
+    scripts: [
+
+        /** - `script clasico de la vista, corre con jQuery global` */
+        { src: `${paths.scripts}/404/not-found.classic.js`, type: 'classic' },
+
+        /** - `script module de la vista, el plugin ejecuta su export al importarlo` */
+        { src: `${paths.scripts}/404/not-found.module.js`, type: 'module', exportFunctionName: 'initNotFoundModule' },
+    ],
 };
