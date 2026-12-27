@@ -557,13 +557,16 @@ test('una url desconocida monta la 404 con el layout completo', { timeout: 60000
     assert.equal(estado.menu, 4);
 });
 
-test('en layout las regiones apilan el texto debajo del selector por debajo de 1400px', { timeout: 60000 }, async () => {
+test('en layout y components las regiones apilan el texto debajo del selector por debajo de 1400px', { timeout: 60000 }, async () => {
 
     /** - `rutas declaradas en el proyecto` */
     const rutas = await leerRutas();
 
     /** - `ruta de layout` */
     const layout = rutas.find(({ ruta }) => ruta.id === 'layout').ruta;
+
+    /** - `ruta de components` */
+    const components = rutas.find(({ ruta }) => ruta.id === 'components').ruta;
 
     /** - `ruta de about, que comparte la clase regions__item` */
     const about = rutas.find(({ ruta }) => ruta.id === 'about').ruta;
@@ -611,6 +614,18 @@ test('en layout las regiones apilan el texto debajo del selector por debajo de 1
         //  -----  layout en 767px: sigue apilado  -----
         const movil = await medirRegion(767, '[data-component-page="layoutRegions"] .regions__item');
         assert.equal(movil.direccion, 'column', 'layout 767px: direccion');
+
+        //  -----  components en 1399px: texto debajo del selector  -----
+        await navegar(ctx.cdp, `${ctx.origin}/${SITE_BASE}/${components.path}`, components.pageTitle);
+        const componentsAntes = await medirRegion(1399, '[data-component-page="componentsInjection"] .regions__item');
+        assert.equal(componentsAntes.direccion, 'column', 'components 1399px: direccion');
+        assert.equal(componentsAntes.minWidth, '0px', 'components 1399px: min-width del selector');
+        assert.ok(componentsAntes.spanDebajo, 'components 1399px: span debajo del code');
+
+        //  -----  components en 1400px: vuelve a la fila  -----
+        const componentsDesde = await medirRegion(1400, '[data-component-page="componentsInjection"] .regions__item');
+        assert.equal(componentsDesde.direccion, 'row', 'components 1400px: direccion');
+        assert.ok(!componentsDesde.spanDebajo, 'components 1400px: span a la derecha del code');
 
         //  -----  about en 1200px conserva la fila de regions__item  -----
         await navegar(ctx.cdp, `${ctx.origin}/${SITE_BASE}/${about.path}`, about.pageTitle);
