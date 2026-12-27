@@ -173,16 +173,18 @@
     }
 }
 
-/*  en layout y components el texto de cada region va debajo del selector por debajo de 1400px  */
+/*  en layout, components y about el texto de cada region va debajo del selector por debajo de 1400px  */
 @media (min-width: 768px) and (max-width: 1399.98px) {
     [data-component-page="layoutRegions"] .regions__item,
-    [data-component-page="componentsInjection"] .regions__item {
+    [data-component-page="componentsInjection"] .regions__item,
+    [data-component-page="aboutStack"] .regions__item {
         flex-direction: column;
         gap: 0.25rem;
     }
 
     [data-component-page="layoutRegions"] .regions__item code,
-    [data-component-page="componentsInjection"] .regions__item code {
+    [data-component-page="componentsInjection"] .regions__item code,
+    [data-component-page="aboutStack"] .regions__item code {
         min-width: 0;
     }
 }

@@ -557,7 +557,7 @@ test('una url desconocida monta la 404 con el layout completo', { timeout: 60000
     assert.equal(estado.menu, 4);
 });
 
-test('en layout y components las regiones apilan el texto debajo del selector por debajo de 1400px', { timeout: 60000 }, async () => {
+test('en layout, components y about las regiones apilan el texto debajo del selector por debajo de 1400px', { timeout: 60000 }, async () => {
 
     /** - `rutas declaradas en el proyecto` */
     const rutas = await leerRutas();
@@ -568,7 +568,7 @@ test('en layout y components las regiones apilan el texto debajo del selector po
     /** - `ruta de components` */
     const components = rutas.find(({ ruta }) => ruta.id === 'components').ruta;
 
-    /** - `ruta de about, que comparte la clase regions__item` */
+    /** - `ruta de about` */
     const about = rutas.find(({ ruta }) => ruta.id === 'about').ruta;
 
     /**
@@ -627,10 +627,17 @@ test('en layout y components las regiones apilan el texto debajo del selector po
         assert.equal(componentsDesde.direccion, 'row', 'components 1400px: direccion');
         assert.ok(!componentsDesde.spanDebajo, 'components 1400px: span a la derecha del code');
 
-        //  -----  about en 1200px conserva la fila de regions__item  -----
+        //  -----  about en 1399px: texto debajo del selector  -----
         await navegar(ctx.cdp, `${ctx.origin}/${SITE_BASE}/${about.path}`, about.pageTitle);
-        const aboutMedido = await medirRegion(1200, '.regions__item');
-        assert.equal(aboutMedido.direccion, 'row', 'about 1200px: direccion');
+        const aboutAntes = await medirRegion(1399, '[data-component-page="aboutStack"] .regions__item');
+        assert.equal(aboutAntes.direccion, 'column', 'about 1399px: direccion');
+        assert.equal(aboutAntes.minWidth, '0px', 'about 1399px: min-width del selector');
+        assert.ok(aboutAntes.spanDebajo, 'about 1399px: span debajo del code');
+
+        //  -----  about en 1400px: vuelve a la fila  -----
+        const aboutDesde = await medirRegion(1400, '[data-component-page="aboutStack"] .regions__item');
+        assert.equal(aboutDesde.direccion, 'row', 'about 1400px: direccion');
+        assert.ok(!aboutDesde.spanDebajo, 'about 1400px: span a la derecha del code');
     } finally {
         //  -----  soltar el viewport fijado por el test  -----
         await ctx.cdp.send('Emulation.clearDeviceMetricsOverride');
