@@ -28,8 +28,14 @@
     <!--  -----  loader inicial: spa-loading-effect lo funde al cargar la primera ruta  -----  -->
     <div class="loader" id="loader">
 
-        <!--  -----  logo del sitio mientras carga la primera ruta  -----  -->
-        <img class="loader__logo" src="app/assets/favicon/framework-spa-with-jquery-and-vanilla-favicon.svg" alt="Logo del framework SPA" width="96" height="96" />
+        <!--  -----  titulo del loader, al estilo del framework  -----  -->
+        <h1 class="loader__title-main">&lt; Starter SPA jQuery /&gt;</h1>
+
+        <!--  -----  spinner circular que gira mientras carga la primera ruta  -----  -->
+        <div class="spinner" aria-hidden="true"></div>
+
+        <!--  -----  logo animado de jQuery que trae el framework  -----  -->
+        <img class="loader__icon-jquery" src="app/assets/img/logos/jquery/jquery-loader.svg" alt="Loader de jQuery" width="192" height="192" />
 
         <!--  -----  texto de espera  -----  -->
         <p class="loader__text">Cargando...</p>

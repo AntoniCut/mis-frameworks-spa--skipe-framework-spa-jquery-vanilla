@@ -1,6 +1,7 @@
 @use '../base/variables' as *;
+@use '../base/mixins' as *;
 
-/*  loader a pantalla completa con transicion para el transitionend  */
+/*  loader a pantalla completa con el fondo principal del sitio  */
 .loader {
     position: fixed;
     inset: 0;
@@ -9,31 +10,14 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1.5rem;
-    background: radial-gradient(125% 125% at 50% 10%, #fff 40%, $color-accent 100%);
+    gap: 2rem;
+    padding: 1rem;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background: $bg-main;
     opacity: 1;
     visibility: visible;
     transition: opacity 400ms ease-in-out;
-}
-
-/*  logo del sitio latiendo suave mientras carga la primera ruta  */
-.loader__logo {
-    width: 6rem;
-    height: 6rem;
-    border-radius: 1rem;
-    box-shadow: $shadow-soft;
-    animation: loader-pulse 1600ms ease-in-out infinite;
-}
-
-@keyframes loader-pulse {
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.06);
-    }
 }
 
 .loader.fade-out {
@@ -42,8 +26,48 @@
     pointer-events: none;
 }
 
+/*  titulo del loader, con el trazo del framework  */
+.loader__title-main {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $color-primary;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+    -webkit-text-stroke: 0.5px #000;
+}
+
+/*  spinner circular que gira mientras carga la primera ruta  */
+.spinner {
+    width: 7rem;
+    height: 7rem;
+    border: 8px solid $color-primary;
+    border-top-color: cornflowerblue;
+    border-radius: 100%;
+    animation: spin 1s linear infinite;
+    will-change: transform;
+}
+
+/*  logo animado de jQuery que trae el framework  */
+.loader__icon-jquery {
+    width: 12rem;
+    height: 12rem;
+}
+
 .loader__text {
     margin: 0;
     font-size: 1.25rem;
     font-weight: 600;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@include tablet {
+    .loader__title-main {
+        font-size: 2rem;
+    }
 }

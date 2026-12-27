@@ -18,6 +18,7 @@ code {
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
+    background: $bg-main;
     opacity: 0;
     transition: opacity 400ms ease-in-out;
 }
