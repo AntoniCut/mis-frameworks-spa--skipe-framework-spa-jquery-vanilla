@@ -556,3 +556,168 @@ test('una url desconocida monta la 404 con el layout completo', { timeout: 60000
     assert.ok(estado.main);
     assert.equal(estado.menu, 4);
 });
+
+test('en layout, components y about las regiones apilan el texto debajo del selector por debajo de 1400px', { timeout: 60000 }, async () => {
+
+    /** - `rutas declaradas en el proyecto` */
+    const rutas = await leerRutas();
+
+    /** - `ruta de layout` */
+    const layout = rutas.find(({ ruta }) => ruta.id === 'layout').ruta;
+
+    /** - `ruta de components` */
+    const components = rutas.find(({ ruta }) => ruta.id === 'components').ruta;
+
+    /** - `ruta de about` */
+    const about = rutas.find(({ ruta }) => ruta.id === 'about').ruta;
+
+    /**
+     * ------------------------------------------------------------------------
+     * -----  `medirRegion(ancho, selectorItem)`  -----
+     * ------------------------------------------------------------------------
+     * - Fija el ancho de ventana de Chrome y mide el item de regiones indicado.
+     * @param {number} ancho - Ancho de viewport en pixeles.
+     * @param {string} selectorItem - Selector del item de regiones a medir.
+     * @return {Promise<{direccion: string, minWidth: string, spanDebajo: boolean}>} - Estilo medido.
+     */
+    const medirRegion = async (ancho, selectorItem) => {
+
+        //  -----  fijar el viewport del test  -----
+        await ctx.cdp.send('Emulation.setDeviceMetricsOverride', { width: ancho, height: 900, deviceScaleFactor: 1, mobile: false });
+
+        //  -----  leer el estilo calculado y la posicion del texto  -----
+        return evaluar(ctx.cdp, `(() => {
+            const item = document.querySelector(${JSON.stringify(selectorItem)});
+            const code = item.querySelector('code');
+            const span = item.querySelector('span');
+            return {
+                direccion: getComputedStyle(item).flexDirection,
+                minWidth: getComputedStyle(code).minWidth,
+                spanDebajo: span.getBoundingClientRect().top >= code.getBoundingClientRect().bottom,
+            };
+        })()`);
+    };
+
+    try {
+        //  -----  layout en 1399px: texto debajo del selector  -----
+        await navegar(ctx.cdp, `${ctx.origin}/${SITE_BASE}/${layout.path}`, layout.pageTitle);
+        const antes = await medirRegion(1399, '[data-component-page="layoutRegions"] .regions__item');
+        assert.equal(antes.direccion, 'column', 'layout 1399px: direccion');
+        assert.equal(antes.minWidth, '0px', 'layout 1399px: min-width del selector');
+        assert.ok(antes.spanDebajo, 'layout 1399px: span debajo del code');
+
+        //  -----  layout en 1400px: vuelve a la fila  -----
+        const desde = await medirRegion(1400, '[data-component-page="layoutRegions"] .regions__item');
+        assert.equal(desde.direccion, 'row', 'layout 1400px: direccion');
+        assert.ok(!desde.spanDebajo, 'layout 1400px: span a la derecha del code');
+
+        //  -----  layout en 767px: sigue apilado  -----
+        const movil = await medirRegion(767, '[data-component-page="layoutRegions"] .regions__item');
+        assert.equal(movil.direccion, 'column', 'layout 767px: direccion');
+
+        //  -----  components en 1399px: texto debajo del selector  -----
+        await navegar(ctx.cdp, `${ctx.origin}/${SITE_BASE}/${components.path}`, components.pageTitle);
+        const componentsAntes = await medirRegion(1399, '[data-component-page="componentsInjection"] .regions__item');
+        assert.equal(componentsAntes.direccion, 'column', 'components 1399px: direccion');
+        assert.equal(componentsAntes.minWidth, '0px', 'components 1399px: min-width del selector');
+        assert.ok(componentsAntes.spanDebajo, 'components 1399px: span debajo del code');
+
+        //  -----  components en 1400px: vuelve a la fila  -----
+        const componentsDesde = await medirRegion(1400, '[data-component-page="componentsInjection"] .regions__item');
+        assert.equal(componentsDesde.direccion, 'row', 'components 1400px: direccion');
+        assert.ok(!componentsDesde.spanDebajo, 'components 1400px: span a la derecha del code');
+
+        //  -----  about en 1399px: texto debajo del selector  -----
+        await navegar(ctx.cdp, `${ctx.origin}/${SITE_BASE}/${about.path}`, about.pageTitle);
+        const aboutAntes = await medirRegion(1399, '[data-component-page="aboutStack"] .regions__item');
+        assert.equal(aboutAntes.direccion, 'column', 'about 1399px: direccion');
+        assert.equal(aboutAntes.minWidth, '0px', 'about 1399px: min-width del selector');
+        assert.ok(aboutAntes.spanDebajo, 'about 1399px: span debajo del code');
+
+        //  -----  about en 1400px: vuelve a la fila  -----
+        const aboutDesde = await medirRegion(1400, '[data-component-page="aboutStack"] .regions__item');
+        assert.equal(aboutDesde.direccion, 'row', 'about 1400px: direccion');
+        assert.ok(!aboutDesde.spanDebajo, 'about 1400px: span a la derecha del code');
+    } finally {
+        //  -----  soltar el viewport fijado por el test  -----
+        await ctx.cdp.send('Emulation.clearDeviceMetricsOverride');
+    }
+});
+
+test('en la home las tarjetas y los asides no se solapan por debajo de 1300px', { timeout: 60000 }, async () => {
+
+    /** - `rutas declaradas en el proyecto` */
+    const rutas = await leerRutas();
+
+    /** - `ruta de inicio` */
+    const home = rutas.find(({ ruta }) => ruta.id === 'home').ruta;
+
+    /**
+     * ------------------------------------------------------------------------------
+     * -----  `medirHome(ancho)`  -----
+     * ------------------------------------------------------------------------------
+     * - Fija el ancho de ventana y mide asides, main y tarjetas de la home.
+     * @param {number} ancho - Ancho de viewport en pixeles.
+     * @return {Promise<object>} - Medidas y solapamientos de la vista.
+     */
+    const medirHome = async (ancho) => {
+
+        //  -----  fijar el viewport del test  -----
+        await ctx.cdp.send('Emulation.setDeviceMetricsOverride', { width: ancho, height: 900, deviceScaleFactor: 1, mobile: false });
+
+        //  -----  medir cajas y detectar solapamientos  -----
+        return evaluar(ctx.cdp, `(() => {
+            const rect = (el) => {
+                const b = el.getBoundingClientRect();
+                return { x: b.x, y: b.y, w: b.width, right: b.right, bottom: b.bottom };
+            };
+            const main = rect(document.querySelector('#layoutMain'));
+            const asideRight = rect(document.querySelector('#layoutAsideRight'));
+            const asides = [...document.querySelectorAll('.layout__aside:not(:empty)')].map((el) => rect(el).w);
+            const cards = [...document.querySelectorAll('.cards .card')].map(rect);
+            const solapa = (a, b) => a.x < b.right && a.right > b.x && a.y < b.bottom && a.bottom > b.y;
+            return {
+                asides,
+                cards,
+                enMain: cards.every((c) => c.x >= main.x - 0.5 && c.right <= main.right + 0.5),
+                solapaAside: cards.some((c) => solapa(c, asideRight)),
+                desborde: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            };
+        })()`);
+    };
+
+    //  -----  fijar el viewport inicial y navegar a la home  -----
+    await ctx.cdp.send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 900, deviceScaleFactor: 1, mobile: false });
+    await navegar(ctx.cdp, `${ctx.origin}/${SITE_BASE}/`, home.pageTitle);
+
+    try {
+        //  -----  1024 y 1299: asides compactos y tarjetas apiladas  -----
+        for (const ancho of [1024, 1299]) {
+            const medido = await medirHome(ancho);
+            assert.deepEqual(medido.asides, [240, 240], `home ${ancho}px: ancho de asides`);
+            assert.ok(medido.cards[1].y >= medido.cards[0].bottom - 0.5, `home ${ancho}px: tarjeta 2 debajo de la 1`);
+            assert.ok(medido.cards[2].y >= medido.cards[1].bottom - 0.5, `home ${ancho}px: tarjeta 3 debajo de la 2`);
+            assert.ok(medido.enMain, `home ${ancho}px: tarjetas dentro de main`);
+            assert.ok(!medido.solapaAside, `home ${ancho}px: tarjetas sobre el aside derecho`);
+            assert.equal(medido.desborde, 0, `home ${ancho}px: desborde horizontal`);
+        }
+
+        //  -----  1300: asides completos y tarjetas en fila  -----
+        const ancho1300 = await medirHome(1300);
+        assert.deepEqual(ancho1300.asides, [384, 384], 'home 1300px: ancho de asides');
+        assert.equal(Math.round(ancho1300.cards[1].y), Math.round(ancho1300.cards[0].y), 'home 1300px: tarjetas en fila');
+        assert.equal(Math.round(ancho1300.cards[2].y), Math.round(ancho1300.cards[0].y), 'home 1300px: tarjetas en fila');
+        assert.ok(!ancho1300.solapaAside, 'home 1300px: tarjetas sobre el aside derecho');
+        assert.equal(ancho1300.desborde, 0, 'home 1300px: desborde horizontal');
+
+        //  -----  900: layout en columna y tarjetas en fila  -----
+        const ancho900 = await medirHome(900);
+        assert.equal(Math.round(ancho900.cards[1].y), Math.round(ancho900.cards[0].y), 'home 900px: tarjetas en fila');
+        assert.equal(Math.round(ancho900.cards[2].y), Math.round(ancho900.cards[0].y), 'home 900px: tarjetas en fila');
+        assert.ok(ancho900.enMain, 'home 900px: tarjetas dentro de main');
+        assert.equal(ancho900.desborde, 0, 'home 900px: desborde horizontal');
+    } finally {
+        //  -----  soltar el viewport fijado por el test  -----
+        await ctx.cdp.send('Emulation.clearDeviceMetricsOverride');
+    }
+});

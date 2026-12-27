@@ -126,3 +126,10 @@ a.aside__link:hover {
         width: $aside-width-desktop;
     }
 }
+
+/*  asides compactos cuando la vista comparte la fila con ellos por debajo de 1300px  */
+@media (min-width: 1024px) and (max-width: 1299.98px) {
+    .layout__aside:not(:empty) {
+        width: $aside-width-compact;
+    }
+}

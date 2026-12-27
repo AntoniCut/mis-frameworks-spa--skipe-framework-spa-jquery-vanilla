@@ -172,3 +172,26 @@
         min-width: 14rem;
     }
 }
+
+/*  en layout, components y about el texto de cada region va debajo del selector por debajo de 1400px  */
+@media (min-width: 768px) and (max-width: 1399.98px) {
+    [data-component-page="layoutRegions"] .regions__item,
+    [data-component-page="componentsInjection"] .regions__item,
+    [data-component-page="aboutStack"] .regions__item {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    [data-component-page="layoutRegions"] .regions__item code,
+    [data-component-page="componentsInjection"] .regions__item code,
+    [data-component-page="aboutStack"] .regions__item code {
+        min-width: 0;
+    }
+}
+
+/*  con los asides en fila la vista queda angosta y las tarjetas se apilan por debajo de 1300px  */
+@media (min-width: 1024px) and (max-width: 1299.98px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
