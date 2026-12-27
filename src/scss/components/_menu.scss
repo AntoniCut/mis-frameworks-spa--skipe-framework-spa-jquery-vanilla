@@ -6,12 +6,73 @@
     background: $color-surface;
 }
 
-.menu {
-    display: flex;
-    gap: 1.5rem;
+.navbar {
     max-width: $layout-max-width;
     margin: 0 auto;
-    padding: 0.75rem 1rem;
+    padding: 0.5rem 1rem;
+    box-sizing: border-box;
+}
+
+/*  fila que alinea el boton hamburguesa a la derecha  */
+.navbar__bar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/*  botonera redonda del framework: abrir con tres barras, cerrar con una equis  */
+.navbar__btn-open,
+.navbar__btn-close {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 3rem;
+    height: 3rem;
+    padding: 0.4rem;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 50px;
+    background-color: $color-primary;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 300ms ease-in-out;
+}
+
+.navbar__btn-open:hover,
+.navbar__btn-close:hover {
+    transform: scale(1.1);
+}
+
+.navbar__btn-open .btn__icon-open {
+    display: flex;
+    width: 1.6rem;
+    height: 0.2rem;
+    background-color: #ffffff;
+}
+
+/*  las dos barras de la equis, cruzadas en el centro del boton  */
+.navbar__btn-close .btn__icon-close {
+    position: absolute;
+    width: 1.6rem;
+    height: 0.2rem;
+    background-color: #ffffff;
+}
+
+.navbar__btn-close .btn__icon-close:first-child {
+    transform: rotate(45deg);
+}
+
+.navbar__btn-close .btn__icon-close:last-child {
+    transform: rotate(-45deg);
+}
+
+/*  panel de enlaces que el plugin desliza al abrir  */
+.navbar__container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0.75rem 0 0.25rem;
 }
 
 .menu__link {
@@ -22,9 +83,4 @@
 
 .menu__link:hover {
     text-decoration: underline;
-}
-
-a[data-id] {
-    color: $color-primary;
-    font-weight: 600;
 }

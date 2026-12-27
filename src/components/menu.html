@@ -4,18 +4,39 @@
     *  ------------------------------------------------------  *
 -->
 
-<!--  -----  menu comun que cada ruta inyecta en #layoutMenu  -----  -->
-<nav class="menu" aria-label="Menu principal">
+<!--  -----  menu principal con boton hamburguesa: lo abre y cierra el plugin  -----  -->
+<div class="navbar">
 
-    <!--  -----  enlace a la ruta de inicio  -----  -->
-    <a class="menu__link" href="#" data-id="home">Inicio</a>
+    <!--  -----  barra con el boton hamburguesa  -----  -->
+    <div class="navbar__bar">
 
-    <!--  -----  enlace a la ruta del layout  -----  -->
-    <a class="menu__link" href="#" data-id="layout">Layout</a>
+        <!--  -----  boton que abre el menu (tres barras)  -----  -->
+        <button class="navbar__btn-open" type="button" aria-label="Abrir menu" aria-controls="menuPrincipal">
+            <span class="btn__icon-open"></span>
+            <span class="btn__icon-open"></span>
+            <span class="btn__icon-open"></span>
+        </button>
 
-    <!--  -----  enlace a la ruta de componentes  -----  -->
-    <a class="menu__link" href="#" data-id="components">Componentes</a>
+        <!--  -----  boton que cierra el menu (equis)  -----  -->
+        <button class="navbar__btn-close" type="button" aria-label="Cerrar menu" aria-controls="menuPrincipal">
+            <span class="btn__icon-close"></span>
+            <span class="btn__icon-close"></span>
+        </button>
+    </div>
 
-    <!--  -----  enlace a la ruta About  -----  -->
-    <a class="menu__link" href="#" data-id="about">About</a>
-</nav>
+    <!--  -----  panel del menu que el plugin desliza al abrir  -----  -->
+    <nav class="navbar__container" id="menuPrincipal" aria-label="Menu principal">
+
+        <!--  -----  enlace a la ruta de inicio  -----  -->
+        <a class="menu__link" href="#" data-id="home">Inicio</a>
+
+        <!--  -----  enlace a la ruta del layout  -----  -->
+        <a class="menu__link" href="#" data-id="layout">Layout</a>
+
+        <!--  -----  enlace a la ruta de componentes  -----  -->
+        <a class="menu__link" href="#" data-id="components">Componentes</a>
+
+        <!--  -----  enlace a la ruta About  -----  -->
+        <a class="menu__link" href="#" data-id="about">About</a>
+    </nav>
+</div>
