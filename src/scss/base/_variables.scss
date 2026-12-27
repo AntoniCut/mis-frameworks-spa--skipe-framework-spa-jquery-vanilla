@@ -10,7 +10,7 @@ $color-border: #e2e8f0;
 $color-surface: #ffffff;
 $color-surface-soft: #f1f5f9;
 $color-bg: #f8fafc;
-$bg-main: radial-gradient(125% 125% at 50% 10%, #fff 40%, #6366f1 100%);
+$bg-main: radial-gradient(125% 125% at 50% 10%, #fff 40%, $color-accent 100%);
 $color-title-bg: linear-gradient(to right, #eef2ff, #ffffff 60%, #c7d2fe);
 
 $layout-max-width: 1400px;

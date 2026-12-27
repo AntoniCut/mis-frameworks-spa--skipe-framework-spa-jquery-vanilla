@@ -6,12 +6,12 @@
 
 /// <reference path="../../types/route.d.js" />
 
-import { paths } from './paths.js';
+import { buildLayoutComponents, paths } from './paths.js';
 
 /**
- * -----------------------------
+ * ----------------------------------
  * -----  `routeAbout {}`  -----
- * -----------------------------
+ * ----------------------------------
  * - Ruta de la vista About de la SPA.
  * @type {Route}
  */
@@ -32,27 +32,8 @@ export const routeAbout = {
     /** - `favicon que la vista aplica al entrar` */
     favicon: paths.favicon,
 
-    /** - `selector del layout y su plantilla HTML` */
-    components: {
-
-        /** - `plantilla del header` */
-        '#layoutHeader': paths.layoutHeader,
-
-        /** - `plantilla del menu principal` */
-        '#layoutMenu': paths.layoutMenu,
-
-        /** - `plantilla del aside izquierdo` */
-        '#layoutAsideLeft': paths.layoutAsideLeft,
-
-        /** - `plantilla de la vista` */
-        '#layoutMain': `${paths.pages}/about.html`,
-
-        /** - `plantilla del aside derecho` */
-        '#layoutAsideRight': paths.layoutAsideRight,
-
-        /** - `plantilla del footer` */
-        '#layoutFooter': paths.layoutFooter,
-    },
+    /** - `regiones del layout con la vista de esta ruta en #layoutMain` */
+    components: buildLayoutComponents(`${paths.pages}/about.html`),
 
     /** - `componentes que se inyectan dentro de la propia vista` */
     pagesComponents: [

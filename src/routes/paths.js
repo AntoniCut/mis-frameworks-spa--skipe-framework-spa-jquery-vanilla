@@ -5,9 +5,9 @@
 */
 
 /**
- * ------------------------
+ * -------------------------
  * -----  `paths {}`  -----
- * ------------------------
+ * -------------------------
  * - Rutas relativas a la base publica de los componentes y las vistas de la SPA.
  */
 export const paths = {
@@ -36,3 +36,32 @@ export const paths = {
     /** - `carpeta de componentes que se inyectan dentro de las vistas` */
     pagesComponents: 'app/pages-components',
 };
+
+/**
+ * --------------------------------------------------
+ * -----  `buildLayoutComponents(pageUrl)`  -----
+ * --------------------------------------------------
+ * - Arma el mapa de regiones del layout con la vista indicada en `#layoutMain`.
+ * @param {string} pageUrl - URL relativa de la plantilla de la vista.
+ * @return {RouteComponents} - Mapa selector → plantilla, nuevo en cada llamada.
+ */
+export const buildLayoutComponents = (pageUrl) => ({
+
+    /** - `plantilla del header` */
+    '#layoutHeader': paths.layoutHeader,
+
+    /** - `plantilla del menu principal` */
+    '#layoutMenu': paths.layoutMenu,
+
+    /** - `plantilla del aside izquierdo` */
+    '#layoutAsideLeft': paths.layoutAsideLeft,
+
+    /** - `plantilla de la vista de la ruta` */
+    '#layoutMain': pageUrl,
+
+    /** - `plantilla del aside derecho` */
+    '#layoutAsideRight': paths.layoutAsideRight,
+
+    /** - `plantilla del footer` */
+    '#layoutFooter': paths.layoutFooter,
+});

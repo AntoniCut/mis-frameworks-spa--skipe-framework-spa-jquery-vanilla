@@ -13,6 +13,7 @@ Requiere Node >= 24 y pnpm.
 cp env.example .env
 pnpm install
 pnpm typecheck    # chequeo de tipos con jsconfig.json
+pnpm test         # smoke test de las rutas en Chrome headless
 pnpm dev          # refresh + watch de src/ + dev-server
 pnpm stop         # detiene el dev-server
 pnpm build        # build de producción en dist/
@@ -43,7 +44,7 @@ avisa en consola. `pnpm dev` abre el navegador solo (BrowserSync).
 | --- | --- | --- |
 | `engines/jquery/main.js` | `engines/jquery/` | Entry: `effectLoadingPage()` + `start({ isJQueryModule: true, initSpa })`. |
 | `routes/route-manifest.js` y `routes/route-*.js` | `routes/` | Manifiesto ligero (`id`, `path`, `file`) y módulos de ruta (el primer export es el objeto de ruta con `components` y `pagesComponents`). |
-| `routes/paths.js` | `routes/` | Rutas relativas a la base pública de plantillas y vistas, para que las rutas no repitan strings. |
+| `routes/paths.js` | `routes/` | Rutas relativas a la base pública y `buildLayoutComponents(pageUrl)`, que arma el mapa de regiones del layout para cada ruta. |
 | `pages/*.html` | `pages/` | Vistas que el plugin inyecta en `#layoutMain`, con contenedores `data-component-page`. |
 | `pages-components/*.html` | `pages-components/` | Fragmentos que se inyectan dentro de las vistas por `pagesComponents`. |
 | `components/menu.html` | `components/` | Menú común (`Inicio` / `Layout` / `Componentes` / `About`), inyectado en `#layoutMenu` por cada ruta. |
@@ -76,6 +77,24 @@ filtra el motor y resuelve `%SITE_BASE%` al vuelo; `pnpm build` genera
 
 En `dist/` el `dev-logger` se reemplaza por la versión no-op
 (`publishDevLoggerNoop`).
+
+## Smoke test
+
+`pnpm test` corre `node --test tests/*.test.js` (Node 24, sin dependencias) sobre
+`tests/smoke-routes.test.js`:
+
+- corre `pnpm refresh`, sirve `app/` con un estatico propio de `node:http` (mismo
+  `SITE_BASE`, fallback de SPA a `index.html` y 404 real para plantillas que
+  falten) y maneja Chrome headless por CDP con el `WebSocket` global de Node;
+- recorre cada entrada del manifiesto leyendo los modulos de `src/routes/` y,
+  por ruta, verifica que `#layoutMain` tenga contenido visible, que header y
+  footer lleven el `headerTitle` declarado, que esten el menu y los dos asides,
+  que ninguna plantilla caiga al HTML de error del plugin y que cada `target`
+  de `pagesComponents` quede con su fragmento;
+- prueba el menu hamburguesa (abre, cierra y navega por `data-id`) y una URL
+  desconocida contra la 404.
+
+Necesita `google-chrome`, `google-chrome-stable` o `chromium` en `/usr/bin`.
 
 ## Tipos en el editor
 
