@@ -65,11 +65,22 @@
     color: $color-muted;
 }
 
+/*  desde tablet la marca queda centrada y el titulo de la vista a la derecha  */
 @include tablet {
     .header__container {
-        flex-direction: row;
-        align-items: baseline;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
         gap: 1rem;
+    }
+
+    .header__brand {
+        grid-column: 2;
+        justify-self: center;
+    }
+
+    .header__title-page {
+        grid-column: 3;
+        justify-self: end;
     }
 }

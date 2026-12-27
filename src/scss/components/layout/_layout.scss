@@ -62,6 +62,12 @@ code {
     .layout__content {
         flex-direction: row;
         align-items: flex-start;
+        gap: 3rem;
         padding: 1.5rem;
+    }
+
+    /*  aire a los costados del contenido central para no tocarlo con los asides  */
+    .layout__main {
+        padding: 0 0.5rem;
     }
 }
