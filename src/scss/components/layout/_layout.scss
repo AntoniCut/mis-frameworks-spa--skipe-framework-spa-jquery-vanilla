@@ -1,0 +1,73 @@
+@use '../../base/variables' as *;
+@use '../../base/mixins' as *;
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: $color-text;
+    background: $color-bg;
+}
+
+code {
+    font-family: $font-mono;
+    font-size: 0.9em;
+}
+
+/*  columna flex que apila header, menu, contenido y footer  */
+.layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background: $bg-main;
+    opacity: 0;
+    transition: opacity 400ms ease-in-out;
+}
+
+.layout.fade-in {
+    opacity: 1;
+}
+
+/*  regiones comunes del ancho completo  */
+.layout__header,
+.layout__footer {
+    background: $color-surface;
+}
+
+.layout__header {
+    border-bottom: 1px solid $color-border;
+}
+
+.layout__footer {
+    border-top: 1px solid $color-border;
+}
+
+/*  fila central: asides y vista  */
+.layout__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    margin: 0;
+    padding: 1.5rem 1rem;
+    box-sizing: border-box;
+}
+
+.layout__main {
+    flex: 1;
+    min-width: 0;
+}
+
+@include desktop-sm {
+    .layout__content {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 3rem;
+        padding: 1.5rem;
+    }
+
+    /*  aire a los costados del contenido central para no tocarlo con los asides  */
+    .layout__main {
+        padding: 0 0.5rem;
+    }
+}

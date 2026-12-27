@@ -6,10 +6,12 @@
 
 /// <reference path="../../types/route.d.js" />
 
+import { buildLayoutComponents, paths } from './paths.js';
+
 /**
- * --------------------------------
+ * ----------------------------------
  * -----  `routeNotFound {}`  -----
- * --------------------------------
+ * ----------------------------------
  * - Ruta de la pagina 404 de la SPA.
  * @type {Route}
  */
@@ -24,16 +26,22 @@ export const routeNotFound = {
     /** - `titulo que se aplica al documento` */
     pageTitle: 'Spike SPA jQuery - 404',
 
+    /** - `titulo que el plugin pinta en el header y el footer` */
+    headerTitle: 'Pagina no encontrada',
+
     /** - `favicon que la vista aplica al entrar` */
-    favicon: 'app/assets/favicon/framework-spa-with-jquery-and-vanilla-favicon.svg',
+    favicon: paths.favicon,
 
-    /** - `selector del layout y su plantilla HTML` */
-    components: {
+    /** - `regiones del layout con la vista de esta ruta en #layoutMain` */
+    components: buildLayoutComponents(`${paths.pages}/404.html`),
 
-        /** - `plantilla del menu principal` */
-        '#layoutMenu': 'app/components/menu.html',
+    /** - `scripts que el plugin carga despues de montar la vista` */
+    scripts: [
 
-        /** - `plantilla de la vista 404` */
-        '#layoutMain': 'app/pages/404.html',
-    },
+        /** - `script clasico de la vista, corre con jQuery global` */
+        { src: `${paths.scripts}/404/not-found.classic.js`, type: 'classic' },
+
+        /** - `script module de la vista, el plugin ejecuta su export al importarlo` */
+        { src: `${paths.scripts}/404/not-found.module.js`, type: 'module', exportFunctionName: 'initNotFoundModule' },
+    ],
 };

@@ -1,0 +1,87 @@
+@use '../base/variables' as *;
+
+/*  barra del menu principal que inyecta cada ruta  */
+.layout__menu {
+    border-bottom: 1px solid $color-border;
+    background: $color-surface;
+}
+
+.navbar {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/*  botonera flotante arriba a la izquierda, como el boton del framework  */
+.navbar__bar {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 9000;
+    display: flex;
+}
+
+/*  botonera redonda del framework: abrir con tres barras, cerrar con una equis  */
+.navbar__btn-open,
+.navbar__btn-close {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.3rem;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 50px;
+    background-color: $color-primary;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 300ms ease-in-out;
+}
+
+.navbar__btn-open:hover,
+.navbar__btn-close:hover {
+    transform: scale(1.1);
+}
+
+.navbar__btn-open .btn__icon-open {
+    display: flex;
+    width: 1.2rem;
+    height: 0.18rem;
+    background-color: #ffffff;
+}
+
+/*  las dos barras de la equis, cruzadas en el centro del boton  */
+.navbar__btn-close .btn__icon-close {
+    position: absolute;
+    width: 1.2rem;
+    height: 0.18rem;
+    background-color: #ffffff;
+}
+
+.navbar__btn-close .btn__icon-close:first-child {
+    transform: rotate(45deg);
+}
+
+.navbar__btn-close .btn__icon-close:last-child {
+    transform: rotate(-45deg);
+}
+
+/*  panel de enlaces que el plugin desliza al abrir  */
+.navbar__container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0.75rem 1.5rem 0.25rem;
+}
+
+.menu__link {
+    color: $color-primary;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.menu__link:hover {
+    text-decoration: underline;
+}

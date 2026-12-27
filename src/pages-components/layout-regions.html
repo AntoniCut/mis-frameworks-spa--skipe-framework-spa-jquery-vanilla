@@ -1,0 +1,52 @@
+<!--
+    *  --------------------------------------------------------------------------------  *
+    *  -----  layout-regions.html  --  /src/pages-components/layout-regions.html  -----  *
+    *  --------------------------------------------------------------------------------  *
+-->
+
+<!--  -----  componente con las regiones del layout  -----  -->
+<div class="page-component">
+
+    <!--  -----  titulo del componente  -----  -->
+    <h2 class="page-component__title">Regiones</h2>
+
+    <!--  -----  listado de regiones y su selector  -----  -->
+    <ul class="regions">
+
+        <!--  -----  region del header  -----  -->
+        <li class="regions__item">
+            <code>#layoutHeader</code>
+            <span>Header comun: marca, titulo y el titulo de la vista que escribe el plugin.</span>
+        </li>
+
+        <!--  -----  region del menu  -----  -->
+        <li class="regions__item">
+            <code>#layoutMenu</code>
+            <span>Menu principal con enlaces <code>data-id</code> que intercepta el plugin.</span>
+        </li>
+
+        <!--  -----  region del aside izquierdo  -----  -->
+        <li class="regions__item">
+            <code>#layoutAsideLeft</code>
+            <span>Aside de navegacion: se oculta solo cuando la ruta no le asigna plantilla.</span>
+        </li>
+
+        <!--  -----  region de la vista  -----  -->
+        <li class="regions__item">
+            <code>#layoutMain</code>
+            <span>Vista de la ruta, con sus contenedores <code>data-component-page</code>.</span>
+        </li>
+
+        <!--  -----  region del aside derecho  -----  -->
+        <li class="regions__item">
+            <code>#layoutAsideRight</code>
+            <span>Aside de apoyo, tambien opcional por ruta.</span>
+        </li>
+
+        <!--  -----  region del footer  -----  -->
+        <li class="regions__item">
+            <code>#layoutFooter</code>
+            <span>Footer comun con el titulo de la vista.</span>
+        </li>
+    </ul>
+</div>

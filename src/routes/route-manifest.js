@@ -19,6 +19,12 @@ export const routeManifest = [
     /** - `ruta de inicio` */
     { id: 'home', path: '', file: 'route-home' },
 
+    /** - `ruta de las regiones del layout` */
+    { id: 'layout', path: 'layout', file: 'route-layout' },
+
+    /** - `ruta de la explicacion de componentes` */
+    { id: 'components', path: 'components', file: 'route-components' },
+
     /** - `ruta de la vista About` */
     { id: 'about', path: 'about', file: 'route-about' },
 

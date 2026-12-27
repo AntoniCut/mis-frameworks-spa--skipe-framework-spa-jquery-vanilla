@@ -6,10 +6,12 @@
 
 /// <reference path="../../types/route.d.js" />
 
+import { buildLayoutComponents, paths } from './paths.js';
+
 /**
- * -----------------------------
+ * ----------------------------------
  * -----  `routeAbout {}`  -----
- * -----------------------------
+ * ----------------------------------
  * - Ruta de la vista About de la SPA.
  * @type {Route}
  */
@@ -24,16 +26,29 @@ export const routeAbout = {
     /** - `titulo que se aplica al documento` */
     pageTitle: 'Spike SPA jQuery - About',
 
+    /** - `titulo que el plugin pinta en el header y el footer` */
+    headerTitle: 'About',
+
     /** - `favicon que la vista aplica al entrar` */
-    favicon: 'app/assets/favicon/framework-spa-with-jquery-and-vanilla-favicon.svg',
+    favicon: paths.favicon,
 
-    /** - `selector del layout y su plantilla HTML` */
-    components: {
+    /** - `regiones del layout con la vista de esta ruta en #layoutMain` */
+    components: buildLayoutComponents(`${paths.pages}/about.html`),
 
-        /** - `plantilla del menu principal` */
-        '#layoutMenu': 'app/components/menu.html',
+    /** - `componentes que se inyectan dentro de la propia vista` */
+    pagesComponents: [
 
-        /** - `plantilla de la vista About` */
-        '#layoutMain': 'app/pages/about.html',
-    },
+        /** - `paquetes publicados que consume el starter` */
+        { url: `${paths.pagesComponents}/about-stack.html`, target: '[data-component-page="aboutStack"]' },
+    ],
+
+    /** - `scripts que el plugin carga despues de montar la vista` */
+    scripts: [
+
+        /** - `script clasico de la vista, corre con jQuery global` */
+        { src: `${paths.scripts}/about/about.classic.js`, type: 'classic' },
+
+        /** - `script module de la vista, el plugin ejecuta su export al importarlo` */
+        { src: `${paths.scripts}/about/about.module.js`, type: 'module', exportFunctionName: 'initAboutModule' },
+    ],
 };

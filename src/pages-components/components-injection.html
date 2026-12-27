@@ -1,0 +1,31 @@
+<!--
+    *  --------------------------------------------------------------------------------------------  *
+    *  -----  components-injection.html  --  /src/pages-components/components-injection.html  -----  *
+    *  --------------------------------------------------------------------------------------------  *
+-->
+
+<!--  -----  componente que explica la inyeccion de plantillas  -----  -->
+<div class="page-component">
+
+    <!--  -----  titulo del componente  -----  -->
+    <h2 class="page-component__title">Dos niveles de inyeccion</h2>
+
+    <!--  -----  lista con los dos niveles  -----  -->
+    <ul class="regions">
+
+        <!--  -----  nivel de regiones del layout  -----  -->
+        <li class="regions__item">
+            <code>components</code>
+            <span>Cada clave es un selector de region del layout y el valor la plantilla HTML que se carga ahi.</span>
+        </li>
+
+        <!--  -----  nivel de componentes de la vista  -----  -->
+        <li class="regions__item">
+            <code>pagesComponents</code>
+            <span>Cada entrada lleva <code>url</code> y <code>target</code>: el HTML se inyecta dentro de un contenedor de la propia vista.</span>
+        </li>
+    </ul>
+
+    <!--  -----  ejemplo de entrada de pagesComponents  -----  -->
+    <pre class="code-sample"><code>{ url: `${paths.pagesComponents}/home-intro.html`, target: '[data-component-page="homeIntro"]' }</code></pre>
+</div>

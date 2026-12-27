@@ -5,14 +5,17 @@
 -->
 
 <!--  -----  vista About de la SPA  -----  -->
-<section>
+<section class="page">
 
-    <!--  -----  titulo de la vista  -----  -->
-    <h1>About</h1>
+    <!--  -----  cabecera de la vista  -----  -->
+    <header class="page__header">
+        <h1 class="page__title">About</h1>
+        <p class="page__lead">Esta vista cargo por navegacion SPA, sin recargar la pagina.</p>
+    </header>
 
-    <!--  -----  texto que explica la navegacion SPA  -----  -->
-    <p>Esta vista cargo por navegacion SPA, sin recargar la pagina.</p>
+    <!--  -----  contenedor del componente con los paquetes del starter  -----  -->
+    <div data-component-page="aboutStack"></div>
 
-    <!--  -----  enlace que vuelve al inicio sin recargar  -----  -->
-    <p><a href="./" data-id="home">Volver al inicio</a></p>
+    <!--  -----  enlace de navegacion SPA al inicio  -----  -->
+    <p class="page__nav"><a href="./" data-id="home">Volver al inicio</a></p>
 </section>

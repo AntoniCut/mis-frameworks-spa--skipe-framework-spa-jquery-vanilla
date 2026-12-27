@@ -13,6 +13,7 @@ Requiere Node >= 24 y pnpm.
 cp env.example .env
 pnpm install
 pnpm typecheck    # chequeo de tipos con jsconfig.json
+pnpm test         # smoke test de las rutas en Chrome headless
 pnpm dev          # refresh + watch de src/ + dev-server
 pnpm stop         # detiene el dev-server
 pnpm build        # build de producción en dist/
@@ -42,23 +43,74 @@ avisa en consola. `pnpm dev` abre el navegador solo (BrowserSync).
 | Origen (`src/`) | Destino (`app/`) | Papel |
 | --- | --- | --- |
 | `engines/jquery/main.js` | `engines/jquery/` | Entry: `effectLoadingPage()` + `start({ isJQueryModule: true, initSpa })`. |
-| `routes/route-manifest.js` y `routes/route-*.js` | `routes/` | Manifiesto ligero (`id`, `path`, `file`) y módulos de ruta (el primer export es el objeto de ruta con `components`). |
-| `pages/*.html` | `pages/` | Vistas que el plugin inyecta en `#layoutMain`. |
-| `components/menu.html` | `components/` | Menú común (`Inicio` / `About`), inyectado en `#layoutMenu` por cada ruta. |
-| `scss/globals.scss` | `css/globals.css` | Estilos: loader (`.fade-out`), layout (`.fade-in`), menú y páginas. |
+| `routes/route-manifest.js` y `routes/route-*.js` | `routes/` | Manifiesto ligero (`id`, `path`, `file`) y módulos de ruta (el primer export es el objeto de ruta con `components` y `pagesComponents`). |
+| `routes/paths.js` | `routes/` | Rutas relativas a la base pública y `buildLayoutComponents(pageUrl)`, que arma el mapa de regiones del layout para cada ruta. |
+| `pages/*.html` | `pages/` | Vistas que el plugin inyecta en `#layoutMain`, con contenedores `data-component-page`. |
+| `pages-components/*.html` | `pages-components/` | Fragmentos que se inyectan dentro de las vistas por `pagesComponents`. |
+| `scripts/<vista>/*.js` | `js/` | Scripts de página: uno clásico y otro module por vista, declarados en el `scripts` de cada ruta y cargados por el plugin después de montar la vista. |
+| `components/menu.html` | `components/` | Menú común (`Inicio` / `Layout` / `Componentes` / `About`), inyectado en `#layoutMenu` por cada ruta. |
+| `components/layout/layout-*.html` | `components/layout/` | Header, footer y asides (`layout-aside-left.html`, `layout-aside-right.html`), inyectados en sus regiones por cada ruta. |
+| `scss/globals.scss` | `css/globals.css` | Entrada SCSS: `@forward` de los parciales de `base/`, `components/` y `pages/` (tokens, mixins, loader, layout, asides, páginas). |
 | `assets/` | `assets/` | Favicons, fuentes y logos; `copyAssets` copia el árbol entero a `app/` y a `dist/`. |
 
 `index.html` (raíz) tiene `<base href="%SITE_BASE%/">`, el `<link rel="icon">`
 con el favicon por defecto
 (`app/assets/favicon/framework-spa-with-jquery-and-vanilla-favicon.svg`), `#loader`, `#layout`
-con `#layoutMenu` y `#layoutMain`, el import map a `./app/framework/...` y el
-entry module dentro de `<!-- @engine:jquery:start/end -->`. El dev-server
+con las regiones `#layoutHeader`, `#layoutMenu`, `#layoutContent` (que contiene
+`#layoutAsideLeft`, `#layoutMain` y `#layoutAsideRight`) y `#layoutFooter`, el import
+map a `./app/framework/...` y el entry module dentro de
+`<!-- @engine:jquery:start/end -->`.
+
+Dentro del HTML inyectado, un `src`/`href` relativo se resuelve contra la URL
+del propio componente, no contra la base del sitio; por eso los assets de un
+componente se escriben con barra inicial (`/app/assets/...`) y el plugin les
+antepone `settings.base`. En `index.html`, que no se inyecta, siguen siendo
+relativos a `<base>`.
+
+Cada ruta declara qué plantilla va en cada región con `components`, y qué
+fragmentos se inyectan dentro de la propia vista con `pagesComponents`
+(`{ url, target }` contra un contenedor `[data-component-page="..."]`). Si una
+ruta no asigna plantilla a un aside, el contenedor queda vacío y el CSS lo saca
+del flujo (`:not(:empty)`). El dev-server
 filtra el motor y resuelve `%SITE_BASE%` al vuelo; `pnpm build` genera
 `dist/index.html` ya filtrado, con la base resuelta y minificado, más
 `dist/.htaccess`.
 
 En `dist/` el `dev-logger` se reemplaza por la versión no-op
 (`publishDevLoggerNoop`).
+
+## Scripts de página
+
+Cada ruta declara dos scripts en `scripts`:
+
+- `type: 'classic'`: el plugin lo carga con `jQuery.getScript()`; corre con el
+  `$` global y va envuelto en una IIFE para no dejar bindings sueltos.
+- `type: 'module'`: el plugin lo carga con `import()` y ejecuta el export que
+  nombra `exportFunctionName`.
+
+La URL de `paths.scripts` es absoluta (`${base}/app/js`) porque `import()`
+resolvería una ruta relativa contra el archivo del plugin y no contra
+`<base>`; el `base` sale de `document.baseURI` y queda vacío en Node, donde
+corre el smoke test. Cada script de página agrega un `.script-badge` a la vista
+y lanza una animación jQuery, así se ve de un vistazo que los dos corrieron.
+
+## Smoke test
+
+`pnpm test` corre `node --test tests/*.test.js` (Node 24, sin dependencias) sobre
+`tests/smoke-routes.test.js`:
+
+- corre `pnpm refresh`, sirve `app/` con un estatico propio de `node:http` (mismo
+  `SITE_BASE`, fallback de SPA a `index.html` y 404 real para plantillas que
+  falten) y maneja Chrome headless por CDP con el `WebSocket` global de Node;
+- recorre cada entrada del manifiesto leyendo los modulos de `src/routes/` y,
+  por ruta, verifica que `#layoutMain` tenga contenido visible, que header y
+  footer lleven el `headerTitle` declarado, que esten el menu y los dos asides,
+  que ninguna plantilla caiga al HTML de error del plugin y que cada `target`
+  de `pagesComponents` quede con su fragmento;
+- prueba el menu hamburguesa (abre, cierra y navega por `data-id`) y una URL
+  desconocida contra la 404.
+
+Necesita `google-chrome`, `google-chrome-stable` o `chromium` en `/usr/bin`.
 
 ## Tipos en el editor
 
@@ -92,8 +144,9 @@ Estos tipos **no** se declaran en el proyecto, vienen de los paquetes publicados
   `RouteComponents`, `PageComponentEntry`, `RouteStyle`, `RouteScript`,
   `MarkdownShikiEntry` y `RouteLib`. Cada módulo de ruta lo referencia con
   `/// <reference path="../../types/route.d.js" />` y lo anota con `@type {Route}`.
-  `favicon` es obligatorio; `headerTitle`, `styles` y `scripts` quedan
-  opcionales porque el esqueleto todavía no tiene `#layoutHeader #headerTitle`.
+  `favicon` es obligatorio; `headerTitle` es opcional y el plugin lo pinta en
+  `#layoutHeader #headerTitle` y `#layoutFooter #footerTitle`; `styles` y
+  `scripts` también quedan opcionales.
 - `types/global.d.ts`: el global `DevLogger` del puente `global.js`.
 - `types/dom.d.ts`: interfaces DOM extendidas (`HTMLNavElement`,
   `HTMLMainElement`, `HTMLSectionElement`…) y la View Transitions API, que la
@@ -133,10 +186,13 @@ cambian el comportamiento ni el build.
 
 ## Rutas de prueba
 
-- `/skipe-framework-spa-jquery-vanilla/` → Home; el link "Ir a About" o el menú
-  navegan sin recargar y actualizan la URL.
+- `/skipe-framework-spa-jquery-vanilla/` → Home; los enlaces del menú y del aside
+  izquierdo navegan sin recargar y actualizan la URL.
+- `/skipe-framework-spa-jquery-vanilla/layout` → Layout (regiones y asides).
+- `/skipe-framework-spa-jquery-vanilla/components` → Componentes (components y
+  pages-components).
 - `/skipe-framework-spa-jquery-vanilla/about` → About; se puede recargar directo.
-- Cualquier ruta desconocida → 404 con el menú.
+- Cualquier ruta desconocida → 404 con el menú y los asides.
 
 ## Hallazgo: `SITE_BASE` vacío rompe el `pushState`
 

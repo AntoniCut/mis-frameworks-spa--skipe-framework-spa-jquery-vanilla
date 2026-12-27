@@ -1,0 +1,27 @@
+/*  Tokens de color, medidas y tipografia del starter  */
+
+$color-primary: #4f46e5;
+$color-primary-soft: rgba(79, 70, 229, 0.12);
+$color-accent: #6366f1;
+$color-text: #1e293b;
+$color-text-strong: #0f172a;
+$color-muted: #64748b;
+$color-border: #e2e8f0;
+$color-surface: #ffffff;
+$color-surface-soft: #f1f5f9;
+$color-bg: #f8fafc;
+$bg-main: radial-gradient(125% 125% at 50% 10%, #fff 40%, $color-accent 100%);
+$color-title-bg: linear-gradient(to right, #eef2ff, #ffffff 60%, #c7d2fe);
+
+$color-scrollbar-thumb: #a5b4fc;
+$color-scrollbar-thumb-hover: #818cf8;
+$color-scrollbar-track: #eef2ff;
+
+$aside-width: 22rem;
+$aside-width-desktop: 24rem;
+
+$radius-sm: 0.5rem;
+$radius-md: 0.75rem;
+$radius-lg: 1rem;
+$shadow-soft: 0 4px 16px rgba(79, 70, 229, 0.12);
+$font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;

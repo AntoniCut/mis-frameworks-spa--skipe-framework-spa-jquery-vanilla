@@ -15,6 +15,7 @@
     "include": [
         "src/engines/**/*.js",
         "src/routes/**/*.js",
+        "src/scripts/**/*.js",
         "types/**/*.d.js",
         "types/**/*.d.ts"
     ],

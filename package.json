@@ -17,7 +17,8 @@
         "build": "gulp build",
         "preview": "spa-server-preview --open",
         "stop:preview": "spa-server-stop-preview",
-        "typecheck": "tsc -p jsconfig.json --noEmit"
+        "typecheck": "tsc -p jsconfig.json --noEmit",
+        "test": "node --test tests/*.test.js"
     },
     "dependencies": {
         "@antonydevtech/dev-logger": "0.1.2",

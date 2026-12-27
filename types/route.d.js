@@ -89,7 +89,7 @@
  * @property {string} pageTitle - Titulo que se aplica a la etiqueta `<title>`.
  * @property {string} favicon - Ruta del favicon que la vista aplica al entrar.
  * @property {RouteComponents} components - Mapa selector → URL de componente HTML.
- * @property {string} [headerTitle] - Titulo del header del layout. Opcional: el starter todavia no tiene `#layoutHeader #headerTitle`.
+ * @property {string} [headerTitle] - Titulo que el plugin pinta en `#layoutHeader #headerTitle` y `#layoutFooter #footerTitle`. Opcional: si falta, no se toca.
  * @property {PageComponentEntry[]|null} [pagesComponents] - Componentes que se renderizan dentro de la propia vista.
  * @property {RouteStyle[]|null} [styles] - Hojas CSS asociadas a la vista.
  * @property {RouteScript[]|null} [scripts] - Scripts que se cargan con la vista.
