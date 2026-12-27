@@ -4,5 +4,13 @@
     *  -------------------------------------------------  *
 */
 
-//  -----  tipos DOM extendidos y APIs fuera de la lib del editor  -----
-//  -----  los tipos del dominio viven en `types/types.d.js`  -----
+//  -----  los globales de jQuery ($, jQuery) y __spaFirstRouteLoaded ya los  -----
+//  -----  declara @antonydevtech/jquery-spa-core en su types de paquete  -----
+//  -----  aca solo va lo que ningun paquete publicado declara por si mismo  -----
+
+/** - `logger de desarrollo que publica el puente global.js de dev-logger` */
+declare var DevLogger: {
+
+    /** - `crea un logger con alcance y nivel propios` */
+    createLogger: typeof import('@antonydevtech/dev-logger').createLogger;
+};

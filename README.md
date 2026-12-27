@@ -46,8 +46,11 @@ avisa en consola. `pnpm dev` abre el navegador solo (BrowserSync).
 | `pages/*.html` | `pages/` | Vistas que el plugin inyecta en `#layoutMain`. |
 | `components/menu.html` | `components/` | Menú común (`Inicio` / `About`), inyectado en `#layoutMenu` por cada ruta. |
 | `scss/globals.scss` | `css/globals.css` | Estilos: loader (`.fade-out`), layout (`.fade-in`), menú y páginas. |
+| `assets/` | `assets/` | Favicons, fuentes y logos; `copyAssets` copia el árbol entero a `app/` y a `dist/`. |
 
-`index.html` (raíz) tiene `<base href="%SITE_BASE%/">`, `#loader`, `#layout`
+`index.html` (raíz) tiene `<base href="%SITE_BASE%/">`, el `<link rel="icon">`
+con el favicon por defecto
+(`app/assets/favicon/framework-spa-with-jquery-and-vanilla-favicon.svg`), `#loader`, `#layout`
 con `#layoutMenu` y `#layoutMain`, el import map a `./app/framework/...` y el
 entry module dentro de `<!-- @engine:jquery:start/end -->`. El dev-server
 filtra el motor y resuelve `%SITE_BASE%` al vuelo; `pnpm build` genera
@@ -68,18 +71,42 @@ y `types/**` (excluye `node_modules`, `app` y `dist`). Los tipos de
 `"types"` de cada `"exports"`; no hay `compilerOptions.paths` ni declaraciones
 copiadas.
 
-`@antonydevtech/jquery-spa-core` expone los tipos públicos del plugin v6 y de
-los globales de jQuery (`$`, `jQuery`, `$.fn.spaWithMethodLoadFromJQuery` y
-`SpaPluginOptions`), apoyados en `@types/jquery`, así que no hay declaraciones
-locales de esa API.
+### Qué tipos traen los paquetes
 
-`types/` guarda solo lo propio del proyecto:
+Estos tipos **no** se declaran en el proyecto, vienen de los paquetes publicados:
 
-- `types/types.d.js`: tipos del dominio (`RouteConfig` y `RouteManifestEntry`),
-  que cada módulo de ruta y el manifiesto referencian con
-  `/// <reference path="..." />`.
-- `types/global.d.ts`: lugar reservado para tipos DOM extendidos y APIs que no
-  están en la lib del editor; hoy no declara nada.
+- `@antonydevtech/jquery-spa-core@0.1.3`: `RouteManifestEntry`,
+  `SpaPluginOptions`, `JquerySpaCoreStartOptions`, `start()`, la ampliación de
+  `Jquery.fn` con `spaWithMethodLoadFromJQuery` y la de `Window` con `$`,
+  `jQuery` y `__spaFirstRouteLoaded` (apoyados en `@types/jquery`).
+- `@antonydevtech/dev-logger@0.1.2`: `createLogger` y compañía en su types de
+  paquete; el global `DevLogger` solo lo declara el subpath `./global.js`, que
+  este esqueleto no carga, por eso está replicado en `types/global.d.ts`.
+- `@antonydevtech/spa-loading-effect@0.1.1`: `effectLoadingPage()`.
+
+### Qué tipos son del proyecto
+
+`types/` guarda solo lo que ningún paquete declara (sacado de `framework-spa`):
+
+- `types/route.d.js`: el tipo `Route` que consume el plugin v6, con
+  `RouteComponents`, `PageComponentEntry`, `RouteStyle`, `RouteScript`,
+  `MarkdownShikiEntry` y `RouteLib`. Cada módulo de ruta lo referencia con
+  `/// <reference path="../../types/route.d.js" />` y lo anota con `@type {Route}`.
+  `favicon` es obligatorio; `headerTitle`, `styles` y `scripts` quedan
+  opcionales porque el esqueleto todavía no tiene `#layoutHeader #headerTitle`.
+- `types/global.d.ts`: el global `DevLogger` del puente `global.js`.
+- `types/dom.d.ts`: interfaces DOM extendidas (`HTMLNavElement`,
+  `HTMLMainElement`, `HTMLSectionElement`…) y la View Transitions API, que la
+  lib del editor puede no incluir; sirven para los casts de
+  `getElementById`/`querySelector`.
+
+Del framework quedan afuera, porque ya no hacen falta acá:
+`config-options-spa.d.js` (alias de `SpaPluginOptions`),
+`route-manifest.d.js` (duplica `RouteManifestEntry` del paquete),
+`route-lib.d.js` (incluido en `route.d.js`),
+`route-preload-payload.d.js` (interno del precargado del plugin) y
+`jquery-spa-core-libs.d.ts` (solo si se importa el loader de jQuery UI por ese
+subpath, que el import map no expone).
 
 ## Convenciones de código
 

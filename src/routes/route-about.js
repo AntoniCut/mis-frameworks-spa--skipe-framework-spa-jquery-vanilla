@@ -4,14 +4,14 @@
     *  ------------------------------------------------------------  *
 */
 
-/// <reference path="../../types/types.d.js" />
+/// <reference path="../../types/route.d.js" />
 
 /**
  * -----------------------------
  * -----  `routeAbout {}`  -----
  * -----------------------------
  * - Ruta de la vista About de la SPA.
- * @type {RouteConfig}
+ * @type {Route}
  */
 export const routeAbout = {
 
@@ -23,6 +23,9 @@ export const routeAbout = {
 
     /** - `titulo que se aplica al documento` */
     pageTitle: 'Spike SPA jQuery - About',
+
+    /** - `favicon que la vista aplica al entrar` */
+    favicon: 'app/assets/favicon/framework-spa-with-jquery-and-vanilla-favicon.svg',
 
     /** - `selector del layout y su plantilla HTML` */
     components: {

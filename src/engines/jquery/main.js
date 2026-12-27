@@ -4,7 +4,7 @@
     *  ------------------------------------------------------  *
 */
 
-/// <reference path="../../../types/types.d.js" />
+/// <reference path="../../../types/route.d.js" />
 
 import { effectLoadingPage } from '@antonydevtech/spa-loading-effect';
 import { start } from '@antonydevtech/jquery-spa-core';

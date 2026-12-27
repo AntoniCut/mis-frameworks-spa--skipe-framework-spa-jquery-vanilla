@@ -4,14 +4,15 @@
     *  ------------------------------------------------------------------  *
 */
 
-/// <reference path="../../types/types.d.js" />
+//  -----  RouteManifestEntry lo publica @antonydevtech/jquery-spa-core  -----
+//  -----  no hace falta redeclararlo en types/  -----
 
 /**
  * --------------------------------
  * -----  `routeManifest []`  -----
  * --------------------------------
  * - `manifiesto ligero de rutas que consume el plugin`
- * @type {RouteManifestEntry[]}
+ * @type {import('@antonydevtech/jquery-spa-core').RouteManifestEntry[]}
  */
 export const routeManifest = [
 
