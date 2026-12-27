@@ -9,13 +9,13 @@
     },
     "scripts": {
         "dev": "pnpm run refresh && concurrently -k -n watch,serve -c yellow,cyan \"pnpm run dev:watch\" \"pnpm run serve:dev\"",
-        "dev:watch": "SITE_BASE=/skipe-framework-spa-jquery-vanilla gulp watchSrc",
-        "reset": "SITE_BASE=/skipe-framework-spa-jquery-vanilla gulp resetDev",
-        "refresh": "SITE_BASE=/skipe-framework-spa-jquery-vanilla gulp refresh",
-        "serve:dev": "SITE_BASE=/skipe-framework-spa-jquery-vanilla node node_modules/@antonydevtech/spa-server/src/dev-server.js",
+        "dev:watch": "gulp watchSrc",
+        "reset": "gulp resetDev",
+        "refresh": "gulp refresh",
+        "serve:dev": "node node_modules/@antonydevtech/spa-server/src/dev-server.js",
         "stop": "node node_modules/@antonydevtech/spa-server/src/stop-dev-server.js",
-        "build": "SITE_BASE=/skipe-framework-spa-jquery-vanilla gulp build",
-        "preview": "SITE_BASE=/skipe-framework-spa-jquery-vanilla node node_modules/@antonydevtech/spa-server/src/preview-server.js --open",
+        "build": "gulp build",
+        "preview": "node node_modules/@antonydevtech/spa-server/src/preview-server.js --open",
         "stop:preview": "node node_modules/@antonydevtech/spa-server/src/stop-preview-server.js",
         "typecheck": "tsc -p jsconfig.json --noEmit"
     },
@@ -23,7 +23,7 @@
         "@antonydevtech/dev-logger": "0.1.2",
         "@antonydevtech/jquery-spa-core": "0.1.3",
         "@antonydevtech/spa-loading-effect": "0.1.1",
-        "jquery": "^4.0.0",
+        "jquery": "^4.1.0",
         "jquery-ui": "^1.14.2"
     },
     "devDependencies": {

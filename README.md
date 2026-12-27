@@ -10,6 +10,7 @@ Proyecto consumidor mínimo que usa los paquetes publicados del framework
 Requiere Node >= 24 y pnpm.
 
 ```bash
+cp env.example .env
 pnpm install
 pnpm typecheck    # chequeo de tipos con jsconfig.json
 pnpm dev          # refresh + watch de src/ + dev-server
@@ -22,7 +23,8 @@ pnpm stop:preview # detiene el preview
 - Dev: `http://localhost:9876/skipe-framework-spa-jquery-vanilla/`
 - Preview: `http://localhost:8765/skipe-framework-spa-jquery-vanilla/`
 
-`SITE_BASE=/skipe-framework-spa-jquery-vanilla` va en línea en los scripts.
+`SITE_BASE` se define en `.env` (copiá `env.example` a `.env`); lo leen
+`gulpfile.js` y los servidores de `spa-server` con `dotenv`.
 Si el puerto 9876 está ocupado, el dev-server prueba los 19 siguientes y lo
 avisa en consola. `pnpm dev` abre el navegador solo (BrowserSync).
 
@@ -74,7 +76,7 @@ declaraciones locales en `types/`.
 ## Dependencias
 
 - `dependencies`: `@antonydevtech/jquery-spa-core`, `@antonydevtech/spa-loading-effect`,
-  `@antonydevtech/dev-logger`, `jquery` (`^4.0.0`) y `jquery-ui` (`^1.14.2`), que es
+  `@antonydevtech/dev-logger`, `jquery` (`^4.1.0`) y `jquery-ui` (`^1.14.2`), que es
   lo que `spa-build` copia al árbol `app/framework`.
 - `devDependencies`: `@antonydevtech/spa-build@0.1.0`, `@antonydevtech/spa-server@0.1.0`,
   `@types/jquery` (`^4.0.0`), `@types/jqueryui` (`^1.12.24`), `@types/gulp`
