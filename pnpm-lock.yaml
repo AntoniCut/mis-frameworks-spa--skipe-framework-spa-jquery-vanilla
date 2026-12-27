@@ -28,8 +28,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       '@antonydevtech/spa-server':
-        specifier: 0.1.0
-        version: 0.1.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
+        specifier: 0.1.1
+        version: 0.1.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       '@types/gulp':
         specifier: ^4.0.18
         version: 4.0.18
@@ -79,6 +79,11 @@ packages:
   '@antonydevtech/spa-server@0.1.0':
     resolution: {integrity: sha512-RzGmrbXVmfxwmZnY7x2WrLxzInTuEh117ee+rCBa3t7foyaZzm2djDv4VrvKsedYVuThAGw9o3WQwZviTUvcog==}
     engines: {node: '>=24.0.0'}
+
+  '@antonydevtech/spa-server@0.1.1':
+    resolution: {integrity: sha512-Qs+Wk1tQjBWsJx0tgNl7PG3hJtGdgGg9Mos17ZiihMcNqLIN/TgR5HnCTuIbMOCXeU+XShdXS1cBi5ZK1Miz9A==}
+    engines: {node: '>=24.0.0'}
+    hasBin: true
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -2057,6 +2062,18 @@ snapshots:
   '@antonydevtech/spa-server@0.1.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@antonydevtech/dev-logger': 0.1.1
+      browser-sync: 3.0.4(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
+      dotenv: 16.6.1
+      express: 5.3.0(supports-color@7.2.0)
+    transitivePeerDependencies:
+      - bufferutil
+      - debug
+      - supports-color
+      - utf-8-validate
+
+  '@antonydevtech/spa-server@0.1.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
+    dependencies:
+      '@antonydevtech/dev-logger': 0.1.2
       browser-sync: 3.0.4(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       dotenv: 16.6.1
       express: 5.3.0(supports-color@7.2.0)

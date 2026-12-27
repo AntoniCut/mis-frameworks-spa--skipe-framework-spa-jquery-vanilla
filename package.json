@@ -12,11 +12,11 @@
         "dev:watch": "gulp watchSrc",
         "reset": "gulp resetDev",
         "refresh": "gulp refresh",
-        "serve:dev": "node node_modules/@antonydevtech/spa-server/src/dev-server.js",
-        "stop": "node node_modules/@antonydevtech/spa-server/src/stop-dev-server.js",
+        "serve:dev": "spa-server-dev",
+        "stop": "spa-server-stop-dev",
         "build": "gulp build",
-        "preview": "node node_modules/@antonydevtech/spa-server/src/preview-server.js --open",
-        "stop:preview": "node node_modules/@antonydevtech/spa-server/src/stop-preview-server.js",
+        "preview": "spa-server-preview --open",
+        "stop:preview": "spa-server-stop-preview",
         "typecheck": "tsc -p jsconfig.json --noEmit"
     },
     "dependencies": {
@@ -28,7 +28,7 @@
     },
     "devDependencies": {
         "@antonydevtech/spa-build": "0.1.0",
-        "@antonydevtech/spa-server": "0.1.0",
+        "@antonydevtech/spa-server": "0.1.1",
         "@types/gulp": "^4.0.18",
         "@types/jquery": "^4.0.0",
         "@types/jqueryui": "^1.12.24",
