@@ -13,7 +13,6 @@
         "moduleResolution": "bundler"
     },
     "include": [
-        "types",
         "src/engines",
         "src/routes"
     ],

@@ -12,8 +12,8 @@ importers:
         specifier: 0.1.2
         version: 0.1.2
       '@antonydevtech/jquery-spa-core':
-        specifier: 0.1.1
-        version: 0.1.1
+        specifier: 0.1.3
+        version: 0.1.3
       '@antonydevtech/spa-loading-effect':
         specifier: 0.1.1
         version: 0.1.1
@@ -30,6 +30,18 @@ importers:
       '@antonydevtech/spa-server':
         specifier: 0.1.0
         version: 0.1.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
+      '@types/gulp':
+        specifier: ^4.0.18
+        version: 4.0.18
+      '@types/jquery':
+        specifier: ^4.0.0
+        version: 4.0.1
+      '@types/jqueryui':
+        specifier: ^1.12.24
+        version: 1.12.26
+      '@types/node':
+        specifier: ^26.6.4
+        version: 26.6.12
       concurrently:
         specifier: ^9.2.1
         version: 9.2.5
@@ -39,6 +51,9 @@ importers:
       gulp:
         specifier: ^5.0.1
         version: 5.0.1
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
 
 packages:
 
@@ -50,8 +65,8 @@ packages:
     resolution: {integrity: sha512-3is6F08am56KeOQp3Y3IQTC+QVRz50HdQnlOGtdZ+hFSxYHs9A50HZ1WWn0CwL445mwzudWaGFa+6YxfAuiRag==}
     engines: {node: '>=24.0.0'}
 
-  '@antonydevtech/jquery-spa-core@0.1.1':
-    resolution: {integrity: sha512-Of+pKFNJDkm3mhUzocME8uhBuWp1xGw6Tn808tg6K0n6eeKRc6cyrsQ15h9AZ8vaoltRL4oCnqq/vLbfjf4izw==}
+  '@antonydevtech/jquery-spa-core@0.1.3':
+    resolution: {integrity: sha512-tiM87gbzhbNkmzWiT7ELowUi5JVjDnckWPV/6SpvgqVm3tphrVK7Raj4CeICYVuJMVCHXhCNXGCdg6pxQpePEg==}
 
   '@antonydevtech/spa-build@0.1.0':
     resolution: {integrity: sha512-1+Ts0vDASyffWdrn11QMNIq2gZxWn1cq77pdeORjXuKIclGyCaM7KXEtROXpOsKJxpkkPaBZTn6ZLxuTzMuwEA==}
@@ -380,8 +395,23 @@ packages:
   '@types/cors@2.8.19':
     resolution: {integrity: sha512-mFNylyeyqN93lfe/9CSxOGREz8cpzAhH+E93xJ4xWQf62V8sQ/24reV2nyzUWM6H6Xji+GGHpkbLe7pVoUEskg==}
 
+  '@types/expect@1.20.4':
+    resolution: {integrity: sha512-Q5Vn3yjTDyCMV50TB6VRIbQNxSE4OmZR86VSbGaNpfUolm0iePBB4KdEEHmxoY5sT2+2DIvXW0rvMDP2nHZ4Mg==}
+
+  '@types/glob-stream@8.0.3':
+    resolution: {integrity: sha512-vctgrT9AH/GK3TRaIbRUU0TZn12GBU4kzelZdPyJp1Sc8L/6Wrq21UrtN4+x4saqTg6COUIUtFV6JSYcVln/EQ==}
+
+  '@types/gulp@4.0.18':
+    resolution: {integrity: sha512-IqkYa4sXkwH2uwqO2aXYOoAisJpLX13BPaS6lmEAoG4BbgOay3qqGQFsT9LMSSQVMQlEKU7wTUW0sPV46V0olw==}
+
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
+
+  '@types/jquery@4.0.1':
+    resolution: {integrity: sha512-9a59A/tycXgYuPABcp6/3spSShn0NT2UOM4EfHvMumjYi4lJWTsK5SZWjhx3yRm9IHGCeWXdV2YfNsrWrft/CA==}
+
+  '@types/jqueryui@1.12.26':
+    resolution: {integrity: sha512-dF1sSxxYsVDNyOXO5IDP7pzEaZCA6YuIm73/I1QL0do2IZQ+bqfQKhQwbA8J7IVGtWleXd+QmQ0Zenxu9VQsWw==}
 
   '@types/mdast@4.0.4':
     resolution: {integrity: sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==}
@@ -389,8 +419,26 @@ packages:
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
+  '@types/picomatch@4.0.3':
+    resolution: {integrity: sha512-iG0T6+nYJ9FAPmx9SsUlnwcq1ZVRuCXcVEvWnntoPlrOpwtSTKNDC9uVAxTsC3PUvJ+99n4RpAcNgBbHX3JSnQ==}
+
+  '@types/streamx@2.9.5':
+    resolution: {integrity: sha512-IHYsa6jYrck8VEdSwpY141FTTf6D7boPeMq9jy4qazNrFMA4VbRz/sw5LSsfR7jwdDcx0QKWkUexZvsWBC2eIQ==}
+
+  '@types/undertaker-registry@1.0.4':
+    resolution: {integrity: sha512-tW77pHh2TU4uebWXWeEM5laiw8BuJ7pyJYDh6xenOs75nhny2kVgwYbegJ4BoLMYsIrXaBpKYaPdYO3/udG+hg==}
+
+  '@types/undertaker@1.2.12':
+    resolution: {integrity: sha512-52BiBni1srlIx/o7anEB1Y230yr3+21P0utA4VXLyeyeR2gHANKi5kJ/e0FakD4RYEXX0D9dOC7PDrVqL1j98Q==}
+
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
+
+  '@types/vinyl-fs@3.0.8':
+    resolution: {integrity: sha512-L36QEbDQVv5zaPawqqjrpOOR03BIK3iQ4wa2Rrk376CER8Vbu0Ao8XPNhjM14anStU28solakJLThY7GPp40Jw==}
+
+  '@types/vinyl@2.0.12':
+    resolution: {integrity: sha512-Sr2fYMBUVGYq8kj3UthXFAu5UN6ZW+rYr4NACjZQJvHvj+c8lYv0CahmZ2P/r7iUkN44gGUBwqxZkrKXYPb7cw==}
 
   '@types/ws@8.18.2':
     resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
@@ -486,6 +534,10 @@ packages:
   assign-symbols@1.0.0:
     resolution: {integrity: sha512-Q+JC7Whu8HhmTdBph/Tq59IoRtoy6KAm5zzPv00WdujX82lbAL8K7WVjne7vdCsAmbF4AYaDOPyO3k0kl8qIrw==}
     engines: {node: '>=0.10.0'}
+
+  async-done@1.3.2:
+    resolution: {integrity: sha512-uYkTP8dw2og1tu1nmza1n1CMW0qb8gWWlwqMmLb7MhBVs4BXrFziT6HXUd+/RlRA/i4H9AkofYloUbs1fwMqlw==}
+    engines: {node: '>= 0.10'}
 
   async-done@2.0.0:
     resolution: {integrity: sha512-j0s3bzYq9yKIVLKGE/tWlCpa3PfFLcrDZLTSVdnnCTGagXuXBJO4SsY9Xdk/fQBirCkH4evW5xOeJXqlAQFdsw==}
@@ -1803,6 +1855,11 @@ packages:
     resolution: {integrity: sha512-faYHw0anBbc/kWF3zFTEnxSFOAGUX9GFbOBthvDdLsIlEoWOFOtS0zgCiQYwIskL9iGXZL3kAXD8OoZ4GmMATA==}
     engines: {node: '>= 18'}
 
+  typescript@5.9.3:
+    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   ua-parser-js@1.0.42:
     resolution: {integrity: sha512-aJEnHmvqbgJ9BB5LNNApWxdALWqKVLqCJI5hYeDTO63gGhcHbS9dPcn77WoaFE6vkXTX/5P21yuM/G39p3r4Pg==}
     hasBin: true
@@ -1965,9 +2022,10 @@ snapshots:
 
   '@antonydevtech/dev-logger@0.1.2': {}
 
-  '@antonydevtech/jquery-spa-core@0.1.1':
+  '@antonydevtech/jquery-spa-core@0.1.3':
     dependencies:
       '@antonydevtech/dev-logger': 0.1.2
+      '@types/jquery': 4.0.1
 
   '@antonydevtech/spa-build@0.1.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
@@ -2251,9 +2309,30 @@ snapshots:
     dependencies:
       '@types/node': 26.6.12
 
+  '@types/expect@1.20.4': {}
+
+  '@types/glob-stream@8.0.3':
+    dependencies:
+      '@types/node': 26.6.12
+      '@types/picomatch': 4.0.3
+      '@types/streamx': 2.9.5
+
+  '@types/gulp@4.0.18':
+    dependencies:
+      '@types/node': 26.6.12
+      '@types/undertaker': 1.2.12
+      '@types/vinyl-fs': 3.0.8
+      chokidar: 3.6.0
+
   '@types/hast@3.0.5':
     dependencies:
       '@types/unist': 3.0.3
+
+  '@types/jquery@4.0.1': {}
+
+  '@types/jqueryui@1.12.26':
+    dependencies:
+      '@types/jquery': 4.0.1
 
   '@types/mdast@4.0.4':
     dependencies:
@@ -2263,7 +2342,32 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
+  '@types/picomatch@4.0.3': {}
+
+  '@types/streamx@2.9.5':
+    dependencies:
+      '@types/node': 26.6.12
+
+  '@types/undertaker-registry@1.0.4': {}
+
+  '@types/undertaker@1.2.12':
+    dependencies:
+      '@types/node': 26.6.12
+      '@types/undertaker-registry': 1.0.4
+      async-done: 1.3.2
+
   '@types/unist@3.0.3': {}
+
+  '@types/vinyl-fs@3.0.8':
+    dependencies:
+      '@types/glob-stream': 8.0.3
+      '@types/node': 26.6.12
+      '@types/vinyl': 2.0.12
+
+  '@types/vinyl@2.0.12':
+    dependencies:
+      '@types/expect': 1.20.4
+      '@types/node': 26.6.12
 
   '@types/ws@8.18.2':
     dependencies:
@@ -2336,6 +2440,13 @@ snapshots:
   array-slice@1.1.0: {}
 
   assign-symbols@1.0.0: {}
+
+  async-done@1.3.2:
+    dependencies:
+      end-of-stream: 1.4.5
+      once: 1.4.0
+      process-nextick-args: 2.0.1
+      stream-exhaust: 1.0.2
 
   async-done@2.0.0:
     dependencies:
@@ -3889,6 +4000,8 @@ snapshots:
       content-type: 2.1.0
       media-typer: 1.1.1
       mime-types: 3.0.2
+
+  typescript@5.9.3: {}
 
   ua-parser-js@1.0.42: {}
 

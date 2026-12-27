@@ -1,7 +1,7 @@
 # Spike: framework SPA jQuery con paquetes publicados en npm
 
 Proyecto consumidor mínimo que usa los paquetes publicados del framework
-(`@antonydevtech/jquery-spa-core@0.1.1`, `spa-loading-effect@0.1.1`,
+(`@antonydevtech/jquery-spa-core@0.1.3`, `spa-loading-effect@0.1.1`,
 `dev-logger@0.1.2`, `spa-server@0.1.0` y `spa-build@0.1.0`) sin incluir
 `packages/` del monorepo.
 
@@ -11,6 +11,7 @@ Requiere Node >= 24 y pnpm.
 
 ```bash
 pnpm install
+pnpm typecheck    # chequeo de tipos con jsconfig.json
 pnpm dev          # refresh + watch de src/ + dev-server
 pnpm stop         # detiene el dev-server
 pnpm build        # build de producción en dist/
@@ -56,7 +57,8 @@ En `dist/` el `dev-logger` se reemplaza por la versión no-op
 
 ## Tipos en el editor
 
-`jsconfig.json` usa `checkJs` + `strict` e incluye `types/`, `src/engines` y
+`pnpm typecheck` ejecuta `tsc -p jsconfig.json --noEmit` con TypeScript 5.9.3.
+`jsconfig.json` usa `checkJs` + `strict` e incluye `src/engines` y
 `src/routes` (excluye `node_modules`, `app` y `dist`). Los tipos de
 `@antonydevtech/jquery-spa-core`, `@antonydevtech/spa-loading-effect` y
 `@antonydevtech/dev-logger` se resuelven directo desde `node_modules` con
@@ -64,8 +66,10 @@ En `dist/` el `dev-logger` se reemplaza por la versión no-op
 `"types"` de cada `"exports"`; no hay `compilerOptions.paths` ni declaraciones
 copiadas.
 
-- `types/globals.d.ts`: `$`, `jQuery`, `spaWithMethodLoadFromJQuery` y sus opciones
-  (globales que expone el plugin y que no forman parte de los exports tipados del paquete).
+`@antonydevtech/jquery-spa-core` expone los tipos públicos del plugin v6 y de
+los globales de jQuery (`$`, `jQuery`, `$.fn.spaWithMethodLoadFromJQuery` y
+`SpaPluginOptions`), apoyados en `@types/jquery`; ya no hace falta mantener
+declaraciones locales en `types/`.
 
 ## Dependencias
 
@@ -73,7 +77,9 @@ copiadas.
   `@antonydevtech/dev-logger`, `jquery` (`^4.0.0`) y `jquery-ui` (`^1.14.2`), que es
   lo que `spa-build` copia al árbol `app/framework`.
 - `devDependencies`: `@antonydevtech/spa-build@0.1.0`, `@antonydevtech/spa-server@0.1.0`,
-  `gulp`, `dotenv` y `concurrently`.
+  `@types/jquery` (`^4.0.0`), `@types/jqueryui` (`^1.12.24`), `@types/gulp`
+  (`^4.0.18`) y `@types/node` (`^26.6.4`), `gulp`, `dotenv`, `concurrently` y
+  `typescript` (`5.9.3`).
 - `pnpm-workspace.yaml`: `allowBuilds` en `false` para `@parcel/watcher` y `sharp`
   (sus build scripts no hacen falta para este spike) y `minimumReleaseAgeExclude`
   con las versiones de `@antonydevtech/*` recién publicadas para que pnpm las
