@@ -12,8 +12,22 @@
 
 .header__brand {
     display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/*  logo del sitio a la izquierda de los textos  */
+.header__logo {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+.header__brand-text {
+    display: flex;
     flex-direction: column;
     gap: 0.2rem;
+    min-width: 0;
 }
 
 .header__brand-name {

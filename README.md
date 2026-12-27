@@ -59,6 +59,12 @@ con las regiones `#layoutHeader`, `#layoutMenu`, `#layoutContent` (que contiene
 map a `./app/framework/...` y el entry module dentro de
 `<!-- @engine:jquery:start/end -->`.
 
+Dentro del HTML inyectado, un `src`/`href` relativo se resuelve contra la URL
+del propio componente, no contra la base del sitio; por eso los assets de un
+componente se escriben con barra inicial (`/app/assets/...`) y el plugin les
+antepone `settings.base`. En `index.html`, que no se inyecta, siguen siendo
+relativos a `<base>`.
+
 Cada ruta declara qué plantilla va en cada región con `components`, y qué
 fragmentos se inyectan dentro de la propia vista con `pagesComponents`
 (`{ url, target }` contra un contenedor `[data-component-page="..."]`). Si una
