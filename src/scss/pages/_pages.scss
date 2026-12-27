@@ -172,3 +172,15 @@
         min-width: 14rem;
     }
 }
+
+/*  en la vista de layout el texto de cada region va debajo del selector por debajo de 1400px  */
+@media (min-width: 768px) and (max-width: 1399.98px) {
+    [data-component-page="layoutRegions"] .regions__item {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    [data-component-page="layoutRegions"] .regions__item code {
+        min-width: 0;
+    }
+}

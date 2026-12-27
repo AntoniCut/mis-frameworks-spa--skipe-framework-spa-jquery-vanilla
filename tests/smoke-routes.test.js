@@ -556,3 +556,68 @@ test('una url desconocida monta la 404 con el layout completo', { timeout: 60000
     assert.ok(estado.main);
     assert.equal(estado.menu, 4);
 });
+
+test('en layout las regiones apilan el texto debajo del selector por debajo de 1400px', { timeout: 60000 }, async () => {
+
+    /** - `rutas declaradas en el proyecto` */
+    const rutas = await leerRutas();
+
+    /** - `ruta de layout` */
+    const layout = rutas.find(({ ruta }) => ruta.id === 'layout').ruta;
+
+    /** - `ruta de about, que comparte la clase regions__item` */
+    const about = rutas.find(({ ruta }) => ruta.id === 'about').ruta;
+
+    /**
+     * ------------------------------------------------------------------------
+     * -----  `medirRegion(ancho, selectorItem)`  -----
+     * ------------------------------------------------------------------------
+     * - Fija el ancho de ventana de Chrome y mide el item de regiones indicado.
+     * @param {number} ancho - Ancho de viewport en pixeles.
+     * @param {string} selectorItem - Selector del item de regiones a medir.
+     * @return {Promise<{direccion: string, minWidth: string, spanDebajo: boolean}>} - Estilo medido.
+     */
+    const medirRegion = async (ancho, selectorItem) => {
+
+        //  -----  fijar el viewport del test  -----
+        await ctx.cdp.send('Emulation.setDeviceMetricsOverride', { width: ancho, height: 900, deviceScaleFactor: 1, mobile: false });
+
+        //  -----  leer el estilo calculado y la posicion del texto  -----
+        return evaluar(ctx.cdp, `(() => {
+            const item = document.querySelector(${JSON.stringify(selectorItem)});
+            const code = item.querySelector('code');
+            const span = item.querySelector('span');
+            return {
+                direccion: getComputedStyle(item).flexDirection,
+                minWidth: getComputedStyle(code).minWidth,
+                spanDebajo: span.getBoundingClientRect().top >= code.getBoundingClientRect().bottom,
+            };
+        })()`);
+    };
+
+    try {
+        //  -----  layout en 1399px: texto debajo del selector  -----
+        await navegar(ctx.cdp, `${ctx.origin}/${SITE_BASE}/${layout.path}`, layout.pageTitle);
+        const antes = await medirRegion(1399, '[data-component-page="layoutRegions"] .regions__item');
+        assert.equal(antes.direccion, 'column', 'layout 1399px: direccion');
+        assert.equal(antes.minWidth, '0px', 'layout 1399px: min-width del selector');
+        assert.ok(antes.spanDebajo, 'layout 1399px: span debajo del code');
+
+        //  -----  layout en 1400px: vuelve a la fila  -----
+        const desde = await medirRegion(1400, '[data-component-page="layoutRegions"] .regions__item');
+        assert.equal(desde.direccion, 'row', 'layout 1400px: direccion');
+        assert.ok(!desde.spanDebajo, 'layout 1400px: span a la derecha del code');
+
+        //  -----  layout en 767px: sigue apilado  -----
+        const movil = await medirRegion(767, '[data-component-page="layoutRegions"] .regions__item');
+        assert.equal(movil.direccion, 'column', 'layout 767px: direccion');
+
+        //  -----  about en 1200px conserva la fila de regions__item  -----
+        await navegar(ctx.cdp, `${ctx.origin}/${SITE_BASE}/${about.path}`, about.pageTitle);
+        const aboutMedido = await medirRegion(1200, '.regions__item');
+        assert.equal(aboutMedido.direccion, 'row', 'about 1200px: direccion');
+    } finally {
+        //  -----  soltar el viewport fijado por el test  -----
+        await ctx.cdp.send('Emulation.clearDeviceMetricsOverride');
+    }
+});
