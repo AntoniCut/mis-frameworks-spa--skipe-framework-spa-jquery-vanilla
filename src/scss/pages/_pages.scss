@@ -184,3 +184,10 @@
         min-width: 0;
     }
 }
+
+/*  con los asides en fila la vista queda angosta y las tarjetas se apilan por debajo de 1300px  */
+@media (min-width: 1024px) and (max-width: 1299.98px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}

@@ -621,3 +621,81 @@ test('en layout las regiones apilan el texto debajo del selector por debajo de 1
         await ctx.cdp.send('Emulation.clearDeviceMetricsOverride');
     }
 });
+
+test('en la home las tarjetas y los asides no se solapan por debajo de 1300px', { timeout: 60000 }, async () => {
+
+    /** - `rutas declaradas en el proyecto` */
+    const rutas = await leerRutas();
+
+    /** - `ruta de inicio` */
+    const home = rutas.find(({ ruta }) => ruta.id === 'home').ruta;
+
+    /**
+     * ------------------------------------------------------------------------------
+     * -----  `medirHome(ancho)`  -----
+     * ------------------------------------------------------------------------------
+     * - Fija el ancho de ventana y mide asides, main y tarjetas de la home.
+     * @param {number} ancho - Ancho de viewport en pixeles.
+     * @return {Promise<object>} - Medidas y solapamientos de la vista.
+     */
+    const medirHome = async (ancho) => {
+
+        //  -----  fijar el viewport del test  -----
+        await ctx.cdp.send('Emulation.setDeviceMetricsOverride', { width: ancho, height: 900, deviceScaleFactor: 1, mobile: false });
+
+        //  -----  medir cajas y detectar solapamientos  -----
+        return evaluar(ctx.cdp, `(() => {
+            const rect = (el) => {
+                const b = el.getBoundingClientRect();
+                return { x: b.x, y: b.y, w: b.width, right: b.right, bottom: b.bottom };
+            };
+            const main = rect(document.querySelector('#layoutMain'));
+            const asideRight = rect(document.querySelector('#layoutAsideRight'));
+            const asides = [...document.querySelectorAll('.layout__aside:not(:empty)')].map((el) => rect(el).w);
+            const cards = [...document.querySelectorAll('.cards .card')].map(rect);
+            const solapa = (a, b) => a.x < b.right && a.right > b.x && a.y < b.bottom && a.bottom > b.y;
+            return {
+                asides,
+                cards,
+                enMain: cards.every((c) => c.x >= main.x - 0.5 && c.right <= main.right + 0.5),
+                solapaAside: cards.some((c) => solapa(c, asideRight)),
+                desborde: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            };
+        })()`);
+    };
+
+    //  -----  fijar el viewport inicial y navegar a la home  -----
+    await ctx.cdp.send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 900, deviceScaleFactor: 1, mobile: false });
+    await navegar(ctx.cdp, `${ctx.origin}/${SITE_BASE}/`, home.pageTitle);
+
+    try {
+        //  -----  1024 y 1299: asides compactos y tarjetas apiladas  -----
+        for (const ancho of [1024, 1299]) {
+            const medido = await medirHome(ancho);
+            assert.deepEqual(medido.asides, [240, 240], `home ${ancho}px: ancho de asides`);
+            assert.ok(medido.cards[1].y >= medido.cards[0].bottom - 0.5, `home ${ancho}px: tarjeta 2 debajo de la 1`);
+            assert.ok(medido.cards[2].y >= medido.cards[1].bottom - 0.5, `home ${ancho}px: tarjeta 3 debajo de la 2`);
+            assert.ok(medido.enMain, `home ${ancho}px: tarjetas dentro de main`);
+            assert.ok(!medido.solapaAside, `home ${ancho}px: tarjetas sobre el aside derecho`);
+            assert.equal(medido.desborde, 0, `home ${ancho}px: desborde horizontal`);
+        }
+
+        //  -----  1300: asides completos y tarjetas en fila  -----
+        const ancho1300 = await medirHome(1300);
+        assert.deepEqual(ancho1300.asides, [384, 384], 'home 1300px: ancho de asides');
+        assert.equal(Math.round(ancho1300.cards[1].y), Math.round(ancho1300.cards[0].y), 'home 1300px: tarjetas en fila');
+        assert.equal(Math.round(ancho1300.cards[2].y), Math.round(ancho1300.cards[0].y), 'home 1300px: tarjetas en fila');
+        assert.ok(!ancho1300.solapaAside, 'home 1300px: tarjetas sobre el aside derecho');
+        assert.equal(ancho1300.desborde, 0, 'home 1300px: desborde horizontal');
+
+        //  -----  900: layout en columna y tarjetas en fila  -----
+        const ancho900 = await medirHome(900);
+        assert.equal(Math.round(ancho900.cards[1].y), Math.round(ancho900.cards[0].y), 'home 900px: tarjetas en fila');
+        assert.equal(Math.round(ancho900.cards[2].y), Math.round(ancho900.cards[0].y), 'home 900px: tarjetas en fila');
+        assert.ok(ancho900.enMain, 'home 900px: tarjetas dentro de main');
+        assert.equal(ancho900.desborde, 0, 'home 900px: desborde horizontal');
+    } finally {
+        //  -----  soltar el viewport fijado por el test  -----
+        await ctx.cdp.send('Emulation.clearDeviceMetricsOverride');
+    }
+});
