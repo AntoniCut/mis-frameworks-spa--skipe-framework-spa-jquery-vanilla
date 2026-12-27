@@ -60,8 +60,8 @@ En `dist/` el `dev-logger` se reemplaza por la versión no-op
 ## Tipos en el editor
 
 `pnpm typecheck` ejecuta `tsc -p jsconfig.json --noEmit` con TypeScript 5.9.3.
-`jsconfig.json` usa `checkJs` + `strict` e incluye `src/engines` y
-`src/routes` (excluye `node_modules`, `app` y `dist`). Los tipos de
+`jsconfig.json` usa `checkJs` + `strict` e incluye `src/engines`, `src/routes`
+y `types/**` (excluye `node_modules`, `app` y `dist`). Los tipos de
 `@antonydevtech/jquery-spa-core`, `@antonydevtech/spa-loading-effect` y
 `@antonydevtech/dev-logger` se resuelven directo desde `node_modules` con
 `moduleResolution: "bundler"` gracias al campo `"types"` y a la condición
@@ -70,8 +70,25 @@ copiadas.
 
 `@antonydevtech/jquery-spa-core` expone los tipos públicos del plugin v6 y de
 los globales de jQuery (`$`, `jQuery`, `$.fn.spaWithMethodLoadFromJQuery` y
-`SpaPluginOptions`), apoyados en `@types/jquery`; ya no hace falta mantener
-declaraciones locales en `types/`.
+`SpaPluginOptions`), apoyados en `@types/jquery`, así que no hay declaraciones
+locales de esa API.
+
+`types/` guarda solo lo propio del proyecto:
+
+- `types/types.d.js`: tipos del dominio (`RouteConfig` y `RouteManifestEntry`),
+  que cada módulo de ruta y el manifiesto referencian con
+  `/// <reference path="..." />`.
+- `types/global.d.ts`: lugar reservado para tipos DOM extendidos y APIs que no
+  están en la lib del editor; hoy no declara nada.
+
+## Convenciones de código
+
+Los `.js` y `.html` de `src/`, `index.html`, `gulpfile.js` y `spa.config.js`
+siguen las skills globales `skill-javascript` y `skill-format-comment-code`:
+banner de archivo con bordes de igual largo, bloque JSDoc con firma entre
+backticks en cada función, `@type` en objetos exportados y un comentario
+`//  -----  descripcion  -----` por instrucción. Al ser solo comentarios, no
+cambian el comportamiento ni el build.
 
 ## Dependencias
 

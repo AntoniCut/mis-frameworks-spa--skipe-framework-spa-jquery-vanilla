@@ -13,8 +13,10 @@
         "moduleResolution": "bundler"
     },
     "include": [
-        "src/engines",
-        "src/routes"
+        "src/engines/**/*.js",
+        "src/routes/**/*.js",
+        "types/**/*.d.js",
+        "types/**/*.d.ts"
     ],
     "exclude": [
         "node_modules",

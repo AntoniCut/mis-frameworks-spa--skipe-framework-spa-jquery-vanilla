@@ -1,48 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
+<!--
+    *  -----------------------------------------  *
+    *  -----  index.html  --  /index.html  -----  *
+    *  -----------------------------------------  *
+-->
 <html lang="es">
 
 <head>
+    <!--  -----  metadatos del documento  -----  -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--  -----  titulo de la pestana  -----  -->
     <title>Spike SPA jQuery</title>
 
-    <!--  base publica: el dev-server reemplaza %SITE_BASE%  -->
-    <base href="%SITE_BASE%/">
+    <!--  -----  base publica: el dev-server reemplaza %SITE_BASE%  -----  -->
+    <base href="%SITE_BASE%/" />
 
-    <link rel="stylesheet" href="app/css/globals.css">
-
+    <!--  -----  hoja de estilos global del build  -----  -->
+    <link rel="stylesheet" href="app/css/globals.css" />
 </head>
 
 <body>
-
-    <!--  loader inicial: spa-loading-effect lo funde al cargar la primera ruta  -->
+    <!--  -----  loader inicial: spa-loading-effect lo funde al cargar la primera ruta  -----  -->
     <div class="loader" id="loader">
         <p class="loader__text">Cargando...</p>
     </div>
 
-    <!--  contenedor raiz de la SPA  -->
+    <!--  -----  contenedor raiz de la SPA  -----  -->
     <div class="layout" id="layout">
+        <!--  -----  menu comun que inyecta cada ruta  -----  -->
         <header class="layout__menu" id="layoutMenu"></header>
+
+        <!--  -----  vista que inyecta cada ruta  -----  -->
         <main class="layout__main" id="layoutMain"></main>
     </div>
 
-    <!--  motor jquery: import map + entry  -->
+    <!--  -----  motor jquery: import map + entry  -----  -->
     <!-- @engine:jquery:start -->
     <script type="importmap">
-    {
+      {
         "imports": {
-            "@antonydevtech/jquery-spa-core": "./app/framework/jquery-spa-core/start.js",
-            "@antonydevtech/jquery-spa-core/": "./app/framework/jquery-spa-core/",
-            "@antonydevtech/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js",
-            "@antonydevtech/dev-logger": "./app/framework/dev-logger/index.js"
+          "@antonydevtech/jquery-spa-core": "./app/framework/jquery-spa-core/start.js",
+          "@antonydevtech/jquery-spa-core/": "./app/framework/jquery-spa-core/",
+          "@antonydevtech/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js",
+          "@antonydevtech/dev-logger": "./app/framework/dev-logger/index.js"
         }
-    }
+      }
     </script>
 
+    <!--  -----  entry del motor jquery  -----  -->
     <script type="module" src="app/engines/jquery/main.js"></script>
     <!-- @engine:jquery:end -->
-
 </body>
 
 </html>
