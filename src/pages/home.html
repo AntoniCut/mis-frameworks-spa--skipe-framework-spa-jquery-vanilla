@@ -5,14 +5,20 @@
 -->
 
 <!--  -----  vista de inicio de la SPA  -----  -->
-<section>
+<section class="page">
 
-    <!--  -----  titulo de la vista  -----  -->
-    <h1>Spike SPA jQuery - Inicio</h1>
+    <!--  -----  cabecera de la vista  -----  -->
+    <header class="page__header">
+        <h1 class="page__title">Starter SPA jQuery</h1>
+        <p class="page__lead">Esqueleto minimo para clonar y arrancar proyectos con el framework SPA.</p>
+    </header>
 
-    <!--  -----  texto que explica donde inyecta el motor la vista  -----  -->
-    <p>El motor jquery-spa-core cargo esta vista dentro de <code>#layoutMain</code>.</p>
+    <!--  -----  contenedor del componente de presentacion  -----  -->
+    <div data-component-page="homeIntro"></div>
 
-    <!--  -----  enlace que navega a About sin recargar  -----  -->
-    <p><a href="about" data-id="about">Ir a About</a></p>
+    <!--  -----  contenedor del componente de tarjetas  -----  -->
+    <div data-component-page="homeFeatures"></div>
+
+    <!--  -----  enlace de navegacion SPA a la vista de layout  -----  -->
+    <p class="page__nav"><a href="layout" data-id="layout">Ver el layout</a></p>
 </section>

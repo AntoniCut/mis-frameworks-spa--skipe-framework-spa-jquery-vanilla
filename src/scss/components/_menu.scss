@@ -1,0 +1,30 @@
+@use '../base/variables' as *;
+
+/*  barra del menu principal que inyecta cada ruta  */
+.layout__menu {
+    border-bottom: 1px solid $color-border;
+    background: $color-surface;
+}
+
+.menu {
+    display: flex;
+    gap: 1.5rem;
+    max-width: $layout-max-width;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+}
+
+.menu__link {
+    color: $color-primary;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.menu__link:hover {
+    text-decoration: underline;
+}
+
+a[data-id] {
+    color: $color-primary;
+    font-weight: 600;
+}

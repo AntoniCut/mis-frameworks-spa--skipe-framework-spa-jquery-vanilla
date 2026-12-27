@@ -32,11 +32,28 @@
 
     <!--  -----  contenedor raiz de la SPA  -----  -->
     <div class="layout" id="layout">
-        <!--  -----  menu comun que inyecta cada ruta  -----  -->
-        <header class="layout__menu" id="layoutMenu"></header>
 
-        <!--  -----  vista que inyecta cada ruta  -----  -->
-        <main class="layout__main" id="layoutMain"></main>
+        <!--  -----  header comun que inyecta cada ruta  -----  -->
+        <header class="layout__header" id="layoutHeader"></header>
+
+        <!--  -----  menu comun que inyecta cada ruta  -----  -->
+        <div class="layout__menu" id="layoutMenu"></div>
+
+        <!--  -----  fila central: asides y vista  -----  -->
+        <div class="layout__content" id="layoutContent">
+
+            <!--  -----  aside izquierdo: la ruta le inyecta su plantilla  -----  -->
+            <aside class="layout__aside layout__aside--left" id="layoutAsideLeft"></aside>
+
+            <!--  -----  vista que inyecta cada ruta  -----  -->
+            <main class="layout__main" id="layoutMain"></main>
+
+            <!--  -----  aside derecho: la ruta le inyecta su plantilla  -----  -->
+            <aside class="layout__aside layout__aside--right" id="layoutAsideRight"></aside>
+        </div>
+
+        <!--  -----  footer comun que inyecta cada ruta  -----  -->
+        <footer class="layout__footer" id="layoutFooter"></footer>
     </div>
 
     <!--  -----  motor jquery: import map + entry  -----  -->

@@ -42,17 +42,28 @@ avisa en consola. `pnpm dev` abre el navegador solo (BrowserSync).
 | Origen (`src/`) | Destino (`app/`) | Papel |
 | --- | --- | --- |
 | `engines/jquery/main.js` | `engines/jquery/` | Entry: `effectLoadingPage()` + `start({ isJQueryModule: true, initSpa })`. |
-| `routes/route-manifest.js` y `routes/route-*.js` | `routes/` | Manifiesto ligero (`id`, `path`, `file`) y módulos de ruta (el primer export es el objeto de ruta con `components`). |
-| `pages/*.html` | `pages/` | Vistas que el plugin inyecta en `#layoutMain`. |
-| `components/menu.html` | `components/` | Menú común (`Inicio` / `About`), inyectado en `#layoutMenu` por cada ruta. |
-| `scss/globals.scss` | `css/globals.css` | Estilos: loader (`.fade-out`), layout (`.fade-in`), menú y páginas. |
+| `routes/route-manifest.js` y `routes/route-*.js` | `routes/` | Manifiesto ligero (`id`, `path`, `file`) y módulos de ruta (el primer export es el objeto de ruta con `components` y `pagesComponents`). |
+| `routes/paths.js` | `routes/` | Rutas relativas a la base pública de plantillas y vistas, para que las rutas no repitan strings. |
+| `pages/*.html` | `pages/` | Vistas que el plugin inyecta en `#layoutMain`, con contenedores `data-component-page`. |
+| `pages-components/*.html` | `pages-components/` | Fragmentos que se inyectan dentro de las vistas por `pagesComponents`. |
+| `components/menu.html` | `components/` | Menú común (`Inicio` / `Layout` / `Componentes` / `About`), inyectado en `#layoutMenu` por cada ruta. |
+| `components/layout/layout-*.html` | `components/layout/` | Header, footer y asides (`layout-aside-left.html`, `layout-aside-right.html`), inyectados en sus regiones por cada ruta. |
+| `scss/globals.scss` | `css/globals.css` | Entrada SCSS: `@forward` de los parciales de `base/`, `components/` y `pages/` (tokens, mixins, loader, layout, asides, páginas). |
 | `assets/` | `assets/` | Favicons, fuentes y logos; `copyAssets` copia el árbol entero a `app/` y a `dist/`. |
 
 `index.html` (raíz) tiene `<base href="%SITE_BASE%/">`, el `<link rel="icon">`
 con el favicon por defecto
 (`app/assets/favicon/framework-spa-with-jquery-and-vanilla-favicon.svg`), `#loader`, `#layout`
-con `#layoutMenu` y `#layoutMain`, el import map a `./app/framework/...` y el
-entry module dentro de `<!-- @engine:jquery:start/end -->`. El dev-server
+con las regiones `#layoutHeader`, `#layoutMenu`, `#layoutContent` (que contiene
+`#layoutAsideLeft`, `#layoutMain` y `#layoutAsideRight`) y `#layoutFooter`, el import
+map a `./app/framework/...` y el entry module dentro de
+`<!-- @engine:jquery:start/end -->`.
+
+Cada ruta declara qué plantilla va en cada región con `components`, y qué
+fragmentos se inyectan dentro de la propia vista con `pagesComponents`
+(`{ url, target }` contra un contenedor `[data-component-page="..."]`). Si una
+ruta no asigna plantilla a un aside, el contenedor queda vacío y el CSS lo saca
+del flujo (`:not(:empty)`). El dev-server
 filtra el motor y resuelve `%SITE_BASE%` al vuelo; `pnpm build` genera
 `dist/index.html` ya filtrado, con la base resuelta y minificado, más
 `dist/.htaccess`.
@@ -92,8 +103,9 @@ Estos tipos **no** se declaran en el proyecto, vienen de los paquetes publicados
   `RouteComponents`, `PageComponentEntry`, `RouteStyle`, `RouteScript`,
   `MarkdownShikiEntry` y `RouteLib`. Cada módulo de ruta lo referencia con
   `/// <reference path="../../types/route.d.js" />` y lo anota con `@type {Route}`.
-  `favicon` es obligatorio; `headerTitle`, `styles` y `scripts` quedan
-  opcionales porque el esqueleto todavía no tiene `#layoutHeader #headerTitle`.
+  `favicon` es obligatorio; `headerTitle` es opcional y el plugin lo pinta en
+  `#layoutHeader #headerTitle` y `#layoutFooter #footerTitle`; `styles` y
+  `scripts` también quedan opcionales.
 - `types/global.d.ts`: el global `DevLogger` del puente `global.js`.
 - `types/dom.d.ts`: interfaces DOM extendidas (`HTMLNavElement`,
   `HTMLMainElement`, `HTMLSectionElement`…) y la View Transitions API, que la
@@ -133,10 +145,13 @@ cambian el comportamiento ni el build.
 
 ## Rutas de prueba
 
-- `/skipe-framework-spa-jquery-vanilla/` → Home; el link "Ir a About" o el menú
-  navegan sin recargar y actualizan la URL.
+- `/skipe-framework-spa-jquery-vanilla/` → Home; los enlaces del menú y del aside
+  izquierdo navegan sin recargar y actualizan la URL.
+- `/skipe-framework-spa-jquery-vanilla/layout` → Layout (regiones y asides).
+- `/skipe-framework-spa-jquery-vanilla/components` → Componentes (components y
+  pages-components).
 - `/skipe-framework-spa-jquery-vanilla/about` → About; se puede recargar directo.
-- Cualquier ruta desconocida → 404 con el menú.
+- Cualquier ruta desconocida → 404 con el menú y los asides.
 
 ## Hallazgo: `SITE_BASE` vacío rompe el `pushState`
 

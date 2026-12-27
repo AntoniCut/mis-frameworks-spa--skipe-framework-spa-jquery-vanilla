@@ -6,6 +6,8 @@
 
 /// <reference path="../../types/route.d.js" />
 
+import { paths } from './paths.js';
+
 /**
  * --------------------------------
  * -----  `routeNotFound {}`  -----
@@ -24,16 +26,31 @@ export const routeNotFound = {
     /** - `titulo que se aplica al documento` */
     pageTitle: 'Spike SPA jQuery - 404',
 
+    /** - `titulo que el plugin pinta en el header y el footer` */
+    headerTitle: 'Pagina no encontrada',
+
     /** - `favicon que la vista aplica al entrar` */
-    favicon: 'app/assets/favicon/framework-spa-with-jquery-and-vanilla-favicon.svg',
+    favicon: paths.favicon,
 
     /** - `selector del layout y su plantilla HTML` */
     components: {
 
-        /** - `plantilla del menu principal` */
-        '#layoutMenu': 'app/components/menu.html',
+        /** - `plantilla del header` */
+        '#layoutHeader': paths.layoutHeader,
 
-        /** - `plantilla de la vista 404` */
-        '#layoutMain': 'app/pages/404.html',
+        /** - `plantilla del menu principal` */
+        '#layoutMenu': paths.layoutMenu,
+
+        /** - `plantilla del aside izquierdo` */
+        '#layoutAsideLeft': paths.layoutAsideLeft,
+
+        /** - `plantilla de la vista` */
+        '#layoutMain': `${paths.pages}/404.html`,
+
+        /** - `plantilla del aside derecho` */
+        '#layoutAsideRight': paths.layoutAsideRight,
+
+        /** - `plantilla del footer` */
+        '#layoutFooter': paths.layoutFooter,
     },
 };

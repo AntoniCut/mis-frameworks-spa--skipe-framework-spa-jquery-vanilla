@@ -6,6 +6,8 @@
 
 /// <reference path="../../types/route.d.js" />
 
+import { paths } from './paths.js';
+
 /**
  * ----------------------------
  * -----  `routeHome {}`  -----
@@ -24,16 +26,41 @@ export const routeHome = {
     /** - `titulo que se aplica al documento` */
     pageTitle: 'Spike SPA jQuery - Inicio',
 
+    /** - `titulo que el plugin pinta en el header y el footer` */
+    headerTitle: 'Inicio',
+
     /** - `favicon que la vista aplica al entrar` */
-    favicon: 'app/assets/favicon/framework-spa-with-jquery-and-vanilla-favicon.svg',
+    favicon: paths.favicon,
 
     /** - `selector del layout y su plantilla HTML` */
     components: {
 
-        /** - `plantilla del menu principal` */
-        '#layoutMenu': 'app/components/menu.html',
+        /** - `plantilla del header` */
+        '#layoutHeader': paths.layoutHeader,
 
-        /** - `plantilla de la vista de inicio` */
-        '#layoutMain': 'app/pages/home.html',
+        /** - `plantilla del menu principal` */
+        '#layoutMenu': paths.layoutMenu,
+
+        /** - `plantilla del aside izquierdo` */
+        '#layoutAsideLeft': paths.layoutAsideLeft,
+
+        /** - `plantilla de la vista` */
+        '#layoutMain': `${paths.pages}/home.html`,
+
+        /** - `plantilla del aside derecho` */
+        '#layoutAsideRight': paths.layoutAsideRight,
+
+        /** - `plantilla del footer` */
+        '#layoutFooter': paths.layoutFooter,
     },
+
+    /** - `componentes que se inyectan dentro de la propia vista` */
+    pagesComponents: [
+
+        /** - `presentacion de la vista de inicio` */
+        { url: `${paths.pagesComponents}/home-intro.html`, target: '[data-component-page="homeIntro"]' },
+
+        /** - `tarjetas con lo que trae el starter` */
+        { url: `${paths.pagesComponents}/home-features.html`, target: '[data-component-page="homeFeatures"]' },
+    ],
 };
