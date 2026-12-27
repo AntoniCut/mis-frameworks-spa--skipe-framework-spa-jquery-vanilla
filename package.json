@@ -1,6 +1,6 @@
 {
     "name": "skipe-framework-spa-jquery-vanilla",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "private": true,
     "type": "module",
     "description": "Spike minimo del framework SPA con los paquetes publicados en npm",
