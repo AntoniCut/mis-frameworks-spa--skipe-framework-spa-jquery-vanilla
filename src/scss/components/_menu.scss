@@ -11,11 +11,11 @@
     box-sizing: border-box;
 }
 
-/*  botonera flotante arriba a la derecha, como el boton del framework  */
+/*  botonera flotante arriba a la izquierda, como el boton del framework  */
 .navbar__bar {
     position: fixed;
     top: 0.75rem;
-    right: 0.75rem;
+    left: 0.75rem;
     z-index: 9000;
     display: flex;
 }
