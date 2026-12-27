@@ -1,0 +1,26 @@
+@use 'variables' as *;
+
+/*  scrollbars del sitio en azul claro, para Firefox y Chrome  */
+* {
+    scrollbar-color: $color-scrollbar-thumb $color-scrollbar-track;
+    scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: $color-scrollbar-track;
+}
+
+::-webkit-scrollbar-thumb {
+    border: 3px solid $color-scrollbar-track;
+    border-radius: 999px;
+    background: $color-scrollbar-thumb;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: $color-scrollbar-thumb-hover;
+}

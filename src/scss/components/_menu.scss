@@ -7,16 +7,17 @@
 }
 
 .navbar {
-    max-width: $layout-max-width;
-    margin: 0 auto;
-    padding: 0.5rem 1rem;
+    width: 100%;
     box-sizing: border-box;
 }
 
-/*  fila que alinea el boton hamburguesa a la derecha  */
+/*  botonera flotante arriba a la derecha, como el boton del framework  */
 .navbar__bar {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 9000;
     display: flex;
-    justify-content: flex-end;
 }
 
 /*  botonera redonda del framework: abrir con tres barras, cerrar con una equis  */
@@ -26,10 +27,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
-    width: 3rem;
-    height: 3rem;
-    padding: 0.4rem;
+    gap: 0.3rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.3rem;
     box-sizing: border-box;
     border: 0;
     border-radius: 50px;
@@ -46,16 +47,16 @@
 
 .navbar__btn-open .btn__icon-open {
     display: flex;
-    width: 1.6rem;
-    height: 0.2rem;
+    width: 1.2rem;
+    height: 0.18rem;
     background-color: #ffffff;
 }
 
 /*  las dos barras de la equis, cruzadas en el centro del boton  */
 .navbar__btn-close .btn__icon-close {
     position: absolute;
-    width: 1.6rem;
-    height: 0.2rem;
+    width: 1.2rem;
+    height: 0.18rem;
     background-color: #ffffff;
 }
 
@@ -72,7 +73,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
-    padding: 0.75rem 0 0.25rem;
+    padding: 0.75rem 1.5rem 0.25rem;
 }
 
 .menu__link {
