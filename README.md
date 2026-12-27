@@ -11,6 +11,7 @@ Requiere Node >= 24 y pnpm.
 
 ```bash
 pnpm install
+pnpm typecheck    # chequeo de tipos con jsconfig.json
 pnpm dev          # refresh + watch de src/ + dev-server
 pnpm stop         # detiene el dev-server
 pnpm build        # build de producción en dist/
@@ -56,6 +57,7 @@ En `dist/` el `dev-logger` se reemplaza por la versión no-op
 
 ## Tipos en el editor
 
+`pnpm typecheck` ejecuta `tsc -p jsconfig.json --noEmit` con TypeScript 5.9.3.
 `jsconfig.json` usa `checkJs` + `strict` e incluye `src/engines` y
 `src/routes` (excluye `node_modules`, `app` y `dist`). Los tipos de
 `@antonydevtech/jquery-spa-core`, `@antonydevtech/spa-loading-effect` y
@@ -76,7 +78,8 @@ declaraciones locales en `types/`.
   lo que `spa-build` copia al árbol `app/framework`.
 - `devDependencies`: `@antonydevtech/spa-build@0.1.0`, `@antonydevtech/spa-server@0.1.0`,
   `@types/jquery` (`^4.0.0`), `@types/jqueryui` (`^1.12.24`), `@types/gulp`
-  (`^4.0.18`) y `@types/node` (`^26.6.4`), `gulp`, `dotenv` y `concurrently`.
+  (`^4.0.18`) y `@types/node` (`^26.6.4`), `gulp`, `dotenv`, `concurrently` y
+  `typescript` (`5.9.3`).
 - `pnpm-workspace.yaml`: `allowBuilds` en `false` para `@parcel/watcher` y `sharp`
   (sus build scripts no hacen falta para este spike) y `minimumReleaseAgeExclude`
   con las versiones de `@antonydevtech/*` recién publicadas para que pnpm las

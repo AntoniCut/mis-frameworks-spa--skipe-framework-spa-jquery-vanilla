@@ -16,7 +16,8 @@
         "stop": "node node_modules/@antonydevtech/spa-server/src/stop-dev-server.js",
         "build": "SITE_BASE=/skipe-framework-spa-jquery-vanilla gulp build",
         "preview": "SITE_BASE=/skipe-framework-spa-jquery-vanilla node node_modules/@antonydevtech/spa-server/src/preview-server.js --open",
-        "stop:preview": "node node_modules/@antonydevtech/spa-server/src/stop-preview-server.js"
+        "stop:preview": "node node_modules/@antonydevtech/spa-server/src/stop-preview-server.js",
+        "typecheck": "tsc -p jsconfig.json --noEmit"
     },
     "dependencies": {
         "@antonydevtech/dev-logger": "0.1.2",
@@ -34,6 +35,7 @@
         "@types/node": "^26.6.4",
         "concurrently": "^9.2.1",
         "dotenv": "^16.4.7",
-        "gulp": "^5.0.1"
+        "gulp": "^5.0.1",
+        "typescript": "5.9.3"
     }
 }
